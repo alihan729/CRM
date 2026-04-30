@@ -1,0 +1,1426 @@
+# Kyrgyz translation for Kurshab CRM/LMS.
+# Copyright (C) 2026
+# This file is distributed under the same license as the PACKAGE package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kurshab-crm 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-30 16:30+1200\n"
+"PO-Revision-Date: 2026-04-30 12:00+0600\n"
+"Last-Translator: Kurshab Team\n"
+"Language-Team: Kyrgyz\n"
+"Language: ky\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: .\crm\models.py:12
+msgid "Рекомендация"
+msgstr "Сунуштама"
+
+#: .\crm\models.py:13
+msgid "Telegram"
+msgstr "Telegram"
+
+#: .\crm\models.py:14
+msgid "Instagram"
+msgstr "Instagram"
+
+#: .\crm\models.py:15
+msgid "Проходил мимо"
+msgstr "Жанынан өттү"
+
+#: .\crm\models.py:16 .\crm\models.py:209 .\lms\models.py:71
+msgid "Другое"
+msgstr "Башка"
+
+#: .\crm\models.py:19
+msgid "Новый"
+msgstr "Жаңы"
+
+#: .\crm\models.py:20
+msgid "Связались"
+msgstr "Байланышылды"
+
+#: .\crm\models.py:21
+msgid "Пробный урок"
+msgstr "Сынамык сабак"
+
+#: .\crm\models.py:22
+msgid "Оплатил"
+msgstr "Төлөдү"
+
+#: .\crm\models.py:23
+msgid "Учится"
+msgstr "Окуп жатат"
+
+#: .\crm\models.py:24
+msgid "Отказ"
+msgstr "Баш тартты"
+
+#: .\crm\models.py:26 .\templates\crm\students_list.html:69
+msgid "ФИО"
+msgstr "Аты-жөнү"
+
+#: .\crm\models.py:27 .\templates\crm\lead_detail.html:39
+#: .\templates\crm\lead_form.html:30 .\templates\crm\leads_list.html:52
+#: .\templates\crm\student_form.html:39 .\templates\crm\students_list.html:70
+#: .\templates\users\login.html:23 .\users\models.py:24
+msgid "Телефон"
+msgstr "Телефон"
+
+#: .\crm\models.py:28 .\templates\crm\lead_detail.html:45
+#: .\templates\crm\lead_form.html:38
+msgid "Возраст ребёнка"
+msgstr "Баланын жашы"
+
+#: .\crm\models.py:29 .\templates\crm\lead_detail.html:51
+#: .\templates\crm\lead_form.html:47 .\templates\crm\leads_list.html:54
+msgid "Источник"
+msgstr "Булагы"
+
+#: .\crm\models.py:30 .\crm\models.py:115 .\lms\models.py:115
+#: .\lms\models.py:168 .\lms\models.py:251 .\templates\crm\lead_form.html:51
+#: .\templates\crm\leads_list.html:55 .\templates\crm\students_list.html:73
+#: .\templates\crm\tariffs_list.html:28 .\templates\lms\groups_list.html:28
+#: .\templates\lms\my_homework_list.html:19
+#: .\templates\lms\submissions_list.html:15
+#: .\templates\lms\submissions_list.html:46
+msgid "Статус"
+msgstr "Статусу"
+
+#: .\crm\models.py:38 .\templates\crm\lead_detail.html:57
+#: .\templates\crm\lead_form.html:57
+msgid "Ответственный"
+msgstr "Жооптуу"
+
+#: .\crm\models.py:40 .\templates\crm\lead_detail.html:69
+#: .\templates\crm\lead_form.html:62 .\templates\crm\student_form.html:72
+msgid "Заметки"
+msgstr "Эскертүүлөр"
+
+#: .\crm\models.py:41 .\crm\models.py:117 .\crm\models.py:149
+#: .\crm\models.py:189 .\crm\models.py:222 .\templates\crm\lead_detail.html:63
+#: .\templates\crm\leads_list.html:56
+msgid "Создан"
+msgstr "Түзүлгөн"
+
+#: .\crm\models.py:42
+msgid "Обновлён"
+msgstr "Жаңыртылган"
+
+#: .\crm\models.py:45 .\crm\models.py:61
+msgid "Лид"
+msgstr "Лид"
+
+#: .\crm\models.py:46 .\templates\analytics\dashboard.html:166
+#: .\templates\base.html:57 .\templates\base.html:148
+#: .\templates\crm\leads_list.html:4 .\templates\crm\leads_list.html:10
+msgid "Лиды"
+msgstr "Лиддер"
+
+#: .\crm\models.py:57
+msgid "Звонок"
+msgstr "Чалуу"
+
+#: .\crm\models.py:58
+msgid "Сообщение"
+msgstr "Билдирүү"
+
+#: .\crm\models.py:59
+msgid "Встреча"
+msgstr "Жолугушуу"
+
+#: .\crm\models.py:62 .\crm\models.py:137 .\templates\crm\lead_detail.html:154
+#: .\templates\crm\payments_list.html:28 .\templates\lms\lessons_list.html:45
+msgid "Тип"
+msgstr "Түрү"
+
+#: .\crm\models.py:63 .\crm\models.py:188 .\lms\models.py:290
+#: .\templates\crm\lead_detail.html:158
+msgid "Комментарий"
+msgstr "Комментарий"
+
+#: .\crm\models.py:69
+msgid "Кто добавил"
+msgstr "Ким кошкон"
+
+#: .\crm\models.py:71 .\crm\models.py:214 .\lms\models.py:167
+#: .\templates\crm\expenses_list.html:24 .\templates\crm\payments_list.html:24
+#: .\templates\crm\student_detail.html:159
+msgid "Дата"
+msgstr "Күнү"
+
+#: .\crm\models.py:74
+msgid "Взаимодействие с лидом"
+msgstr "Лид менен аракеттешүү"
+
+#: .\crm\models.py:75
+msgid "Взаимодействия с лидами"
+msgstr "Лиддер менен аракеттешүүлөр"
+
+#: .\crm\models.py:86
+msgid "Активный"
+msgstr "Активдүү"
+
+#: .\crm\models.py:87
+msgid "Заморожен"
+msgstr "Тоңдурулган"
+
+#: .\crm\models.py:88
+msgid "Завершил"
+msgstr "Аяктаган"
+
+#: .\crm\models.py:89
+msgid "Отчислен"
+msgstr "Чыгарылган"
+
+#: .\crm\models.py:96 .\users\models.py:54
+msgid "Пользователь"
+msgstr "Колдонуучу"
+
+#: .\crm\models.py:104 .\lms\models.py:120 .\lms\models.py:131
+#: .\lms\models.py:158 .\lms\models.py:184
+#: .\templates\analytics\dashboard.html:114
+#: .\templates\crm\student_form.html:61 .\templates\crm\students_list.html:72
+msgid "Группа"
+msgstr "Группасы"
+
+#: .\crm\models.py:112 .\crm\models.py:144 .\lms\models.py:23
+#: .\lms\models.py:38 .\lms\models.py:97
+#: .\templates\analytics\dashboard.html:115
+#: .\templates\crm\student_form.html:57 .\templates\crm\students_list.html:71
+#: .\templates\crm\tariffs_list.html:25 .\templates\lms\groups_list.html:25
+#: .\templates\lms\lessons_list.html:15 .\templates\lms\lessons_list.html:44
+#: .\templates\lms\my_homework_list.html:17
+#: .\templates\lms\submissions_list.html:44
+msgid "Направление"
+msgstr "Багыты"
+
+#: .\crm\models.py:114 .\templates\crm\student_form.html:67
+msgid "Дата зачисления"
+msgstr "Кабыл алынган күнү"
+
+#: .\crm\models.py:116
+msgid "Заметки преподавателя"
+msgstr "Мугалимдин эскертүүлөрү"
+
+#: .\crm\models.py:120 .\crm\models.py:167 .\lms\models.py:137
+#: .\lms\models.py:164 .\lms\models.py:245
+#: .\templates\crm\payments_list.html:25
+#: .\templates\lms\submissions_list.html:42 .\users\models.py:12
+#: .\users\models.py:78
+msgid "Студент"
+msgstr "Студент"
+
+#: .\crm\models.py:121 .\templates\base.html:58 .\templates\base.html:149
+#: .\templates\crm\students_list.html:4 .\templates\crm\students_list.html:10
+#: .\templates\users\home.html:29
+msgid "Студенты"
+msgstr "Студенттер"
+
+#: .\crm\models.py:132
+msgid "Помесячно"
+msgstr "Айлык"
+
+#: .\crm\models.py:133
+msgid "Пакет (4 мес)"
+msgstr "Пакет (4 ай)"
+
+#: .\crm\models.py:134
+msgid "Разовая"
+msgstr "Бир жолку"
+
+#: .\crm\models.py:136 .\lms\models.py:14 .\lms\models.py:74 .\lms\models.py:96
+#: .\templates\crm\tariffs_list.html:24 .\templates\lms\groups_list.html:24
+#: .\templates\lms\lessons_list.html:43
+msgid "Название"
+msgstr "Аталышы"
+
+#: .\crm\models.py:146
+msgid "Цена (сом)"
+msgstr "Баасы (сом)"
+
+#: .\crm\models.py:147
+msgid "Покрывает месяцев"
+msgstr "Канча айды камтыйт"
+
+#: .\crm\models.py:148 .\templates\crm\tariffs_list.html:46
+#: .\users\models.py:43
+msgid "Активен"
+msgstr "Активдүү"
+
+#: .\crm\models.py:152 .\crm\models.py:174
+#: .\templates\crm\payments_list.html:26
+#: .\templates\crm\student_detail.html:161
+msgid "Тариф"
+msgstr "Тариф"
+
+#: .\crm\models.py:153 .\templates\base.html:63 .\templates\base.html:154
+#: .\templates\crm\tariffs_list.html:4 .\templates\crm\tariffs_list.html:11
+msgid "Тарифы"
+msgstr "Тарифтер"
+
+#: .\crm\models.py:164
+msgid "Наличные"
+msgstr "Накталай"
+
+#: .\crm\models.py:165
+msgid "Перевод"
+msgstr "Которуу"
+
+#: .\crm\models.py:176 .\crm\models.py:212
+msgid "Сумма (сом)"
+msgstr "Сумма (сом)"
+
+#: .\crm\models.py:177
+msgid "Тип оплаты"
+msgstr "Төлөмдүн түрү"
+
+#: .\crm\models.py:178
+msgid "Дата оплаты"
+msgstr "Төлөм күнү"
+
+#: .\crm\models.py:179 .\templates\crm\finance_report.html:15
+msgid "Период с"
+msgstr "Мезгил"
+
+#: .\crm\models.py:180
+msgid "Период по"
+msgstr "Мезгил чейин"
+
+#: .\crm\models.py:186
+msgid "Принял оплату"
+msgstr "Төлөмдү кабыл алган"
+
+#: .\crm\models.py:192
+msgid "Оплата"
+msgstr "Төлөм"
+
+#: .\crm\models.py:193 .\templates\base.html:61 .\templates\base.html:152
+#: .\templates\crm\payments_list.html:4 .\templates\crm\payments_list.html:11
+#: .\templates\users\home.html:90
+msgid "Оплаты"
+msgstr "Төлөмдөр"
+
+#: .\crm\models.py:204
+msgid "Аренда"
+msgstr "Ижара"
+
+#: .\crm\models.py:205
+msgid "Зарплата"
+msgstr "Айлык акы"
+
+#: .\crm\models.py:206
+msgid "Расходные материалы"
+msgstr "Сарптоо материалдары"
+
+#: .\crm\models.py:207
+msgid "Коммунальные"
+msgstr "Коммуналдык"
+
+#: .\crm\models.py:208
+msgid "Маркетинг"
+msgstr "Маркетинг"
+
+#: .\crm\models.py:211 .\templates\crm\expenses_list.html:25
+msgid "Категория"
+msgstr "Категория"
+
+#: .\crm\models.py:213 .\lms\models.py:17 .\templates\crm\expenses_list.html:27
+msgid "Описание"
+msgstr "Сүрөттөмө"
+
+#: .\crm\models.py:220 .\templates\crm\expenses_list.html:28
+msgid "Кто записал"
+msgstr "Ким жазган"
+
+#: .\crm\models.py:225
+msgid "Расход"
+msgstr "Чыгаша"
+
+#: .\crm\models.py:226 .\templates\base.html:62 .\templates\base.html:153
+#: .\templates\crm\expenses_list.html:4 .\templates\crm\expenses_list.html:11
+#: .\templates\crm\finance_report.html:47
+msgid "Расходы"
+msgstr "Чыгашалар"
+
+#: .\lms\models.py:15 .\lms\models.py:70
+msgid "Код"
+msgstr "Код"
+
+#: .\lms\models.py:16 .\templates\crm\leads_list.html:53
+msgid "Возраст"
+msgstr "Жашы"
+
+#: .\lms\models.py:16
+msgid "Например: 10-13"
+msgstr "Мисалы: 10-13"
+
+#: .\lms\models.py:18
+msgid "Порядок"
+msgstr "Тартиби"
+
+#: .\lms\models.py:19
+msgid "Активно"
+msgstr "Активдүү"
+
+#: .\lms\models.py:20 .\lms\models.py:50 .\lms\models.py:117
+#: .\lms\models.py:188 .\lms\models.py:214 .\lms\models.py:257
+msgid "Создано"
+msgstr "Түзүлгөн"
+
+#: .\lms\models.py:24
+msgid "Направления"
+msgstr "Багыттар"
+
+#: .\lms\models.py:40
+msgid "Номер урока"
+msgstr "Сабактын номери"
+
+#: .\lms\models.py:40
+msgid "От 1 до 32"
+msgstr "1ден 32ге чейин"
+
+#: .\lms\models.py:41
+msgid "Название (ру)"
+msgstr "Аталышы (ру)"
+
+#: .\lms\models.py:42
+msgid "Название (ky)"
+msgstr "Аталышы (ky)"
+
+#: .\lms\models.py:44
+msgid "Сценарий для преподавателя (ру)"
+msgstr "Мугалим үчүн сценарий (ру)"
+
+#: .\lms\models.py:45
+msgid "Сценарий для преподавателя (ky)"
+msgstr "Мугалим үчүн сценарий (ky)"
+
+#: .\lms\models.py:46
+msgid "Материал для студента (ру)"
+msgstr "Студент үчүн материал (ру)"
+
+#: .\lms\models.py:47
+msgid "Материал для студента (ky)"
+msgstr "Студент үчүн материал (ky)"
+
+#: .\lms\models.py:49
+msgid "Проектный урок (milestone)"
+msgstr "Долбоордук сабак (milestone)"
+
+#: .\lms\models.py:51 .\lms\models.py:258
+msgid "Обновлено"
+msgstr "Жаңыртылган"
+
+#: .\lms\models.py:54 .\lms\models.py:73 .\lms\models.py:166
+#: .\lms\models.py:185 .\lms\models.py:205
+#: .\templates\lms\group_conduct_lesson.html:4
+#: .\templates\lms\group_conduct_lesson.html:22
+#: .\templates\lms\homework_submit.html:19
+#: .\templates\lms\my_homework_list.html:16
+#: .\templates\lms\submissions_list.html:43
+msgid "Урок"
+msgstr "Сабак"
+
+#: .\lms\models.py:55 .\templates\base.html:60 .\templates\base.html:67
+#: .\templates\base.html:151 .\templates\base.html:158
+#: .\templates\lms\lessons_list.html:4 .\templates\lms\lessons_list.html:9
+msgid "Уроки"
+msgstr "Сабактар"
+
+#: .\lms\models.py:67
+msgid "Изображение"
+msgstr "Сүрөт"
+
+#: .\lms\models.py:68
+msgid "PDF"
+msgstr "PDF"
+
+#: .\lms\models.py:69 .\templates\crm\tariffs_list.html:48
+msgid "Архив"
+msgstr "Архив"
+
+#: .\lms\models.py:75 .\lms\models.py:248
+msgid "Файл"
+msgstr "Файл"
+
+#: .\lms\models.py:76
+msgid "Тип файла"
+msgstr "Файлдын түрү"
+
+#: .\lms\models.py:77
+msgid "Загружено"
+msgstr "Жүктөлгөн"
+
+#: .\lms\models.py:80
+msgid "Файл урока"
+msgstr "Сабактын файлы"
+
+#: .\lms\models.py:81
+msgid "Файлы уроков"
+msgstr "Сабактардын файлдары"
+
+#: .\lms\models.py:92 .\templates\lms\groups_list.html:54
+msgid "Активна"
+msgstr "Активдүү"
+
+#: .\lms\models.py:93 .\templates\lms\groups_list.html:56
+msgid "Завершена"
+msgstr "Аяктаган"
+
+#: .\lms\models.py:94 .\templates\lms\groups_list.html:58
+msgid "В архиве"
+msgstr "Архивде"
+
+#: .\lms\models.py:103 .\templates\lms\groups_list.html:26 .\users\models.py:11
+msgid "Преподаватель"
+msgstr "Мугалим"
+
+#: .\lms\models.py:105
+msgid "Макс. студентов"
+msgstr "Студенттердин макс. саны"
+
+#: .\lms\models.py:106
+msgid "Расписание"
+msgstr "Расписание"
+
+#: .\lms\models.py:113 .\templates\analytics\dashboard.html:116
+msgid "Текущий урок"
+msgstr "Учурдагы сабак"
+
+#: .\lms\models.py:116
+msgid "Дата старта"
+msgstr "Башталган күнү"
+
+#: .\lms\models.py:121 .\templates\base.html:59 .\templates\base.html:150
+#: .\templates\crm\student_detail.html:135 .\templates\lms\groups_list.html:4
+#: .\templates\lms\groups_list.html:11 .\templates\users\home.html:35
+msgid "Группы"
+msgstr "Группалар"
+
+#: .\lms\models.py:139
+msgid "Добавлен"
+msgstr "Кошулган"
+
+#: .\lms\models.py:142
+msgid "Студент в группе"
+msgstr "Группадагы студент"
+
+#: .\lms\models.py:143
+msgid "Студенты в группах"
+msgstr "Группалардагы студенттер"
+
+#: .\lms\models.py:154 .\templates\analytics\dashboard.html:74
+#: .\templates\lms\group_conduct_lesson.html:76
+msgid "Присутствовал"
+msgstr "Катышкан"
+
+#: .\lms\models.py:155 .\templates\analytics\dashboard.html:92
+#: .\templates\lms\group_conduct_lesson.html:82
+msgid "Отсутствовал"
+msgstr "Катышкан эмес"
+
+#: .\lms\models.py:156 .\templates\analytics\dashboard.html:83
+#: .\templates\lms\group_conduct_lesson.html:88
+msgid "Опоздал"
+msgstr "Кечиккен"
+
+#: .\lms\models.py:169
+msgid "Отмечено"
+msgstr "Белгиленген"
+
+#: .\lms\models.py:172 .\lms\models.py:173
+#: .\templates\lms\group_conduct_lesson.html:62
+msgid "Посещаемость"
+msgstr "Катышуу"
+
+#: .\lms\models.py:186
+msgid "Проведён"
+msgstr "Өткөрүлгөн"
+
+#: .\lms\models.py:187
+msgid "Комментарий преподавателя"
+msgstr "Мугалимдин комментарийи"
+
+#: .\lms\models.py:191
+msgid "Журнал урока"
+msgstr "Сабактын журналы"
+
+#: .\lms\models.py:192
+msgid "Журнал уроков"
+msgstr "Сабактардын журналы"
+
+#: .\lms\models.py:207
+msgid "Описание задания (ру)"
+msgstr "Тапшырманын сүрөттөмөсү (ру)"
+
+#: .\lms\models.py:208
+msgid "Описание задания (ky)"
+msgstr "Тапшырманын сүрөттөмөсү (ky)"
+
+#: .\lms\models.py:210 .\templates\lms\my_homework_list.html:18
+msgid "Срок (дней)"
+msgstr "Мөөнөтү (күн)"
+
+#: .\lms\models.py:212
+msgid "Дедлайн в днях от выдачи ДЗ"
+msgstr "Үй тапшырмасы берилгенден тартып күндөр менен мөөнөт"
+
+#: .\lms\models.py:217 .\lms\models.py:238
+msgid "Домашнее задание"
+msgstr "Үй тапшырмасы"
+
+#: .\lms\models.py:218
+msgid "Домашние задания"
+msgstr "Үй тапшырмалары"
+
+#: .\lms\models.py:228
+msgid "Не задано"
+msgstr "Берилген эмес"
+
+#: .\lms\models.py:229 .\templates\lms\submissions_list.html:77
+msgid "Задано"
+msgstr "Берилген"
+
+#: .\lms\models.py:230 .\templates\lms\homework_submit.html:60
+#: .\templates\lms\my_homework_list.html:39
+#: .\templates\lms\submissions_list.html:71
+msgid "На проверке"
+msgstr "Текшерүүдө"
+
+#: .\lms\models.py:231 .\templates\lms\homework_submit.html:62
+#: .\templates\lms\my_homework_list.html:41
+#: .\templates\lms\submissions_list.html:73
+msgid "Принято"
+msgstr "Кабыл алынды"
+
+#: .\lms\models.py:232 .\templates\lms\homework_submit.html:64
+#: .\templates\lms\my_homework_list.html:43
+#: .\templates\lms\submissions_list.html:75
+msgid "Доработать"
+msgstr "Кайра иштетүү"
+
+#: .\lms\models.py:247
+msgid "Текст ответа"
+msgstr "Жооптун тексти"
+
+#: .\lms\models.py:249
+msgid "Ссылка"
+msgstr "Шилтеме"
+
+#: .\lms\models.py:256 .\lms\models.py:276
+#: .\templates\lms\submissions_list.html:45
+msgid "Сдано"
+msgstr "Тапшырылган"
+
+#: .\lms\models.py:261 .\lms\models.py:283
+msgid "Сдача ДЗ"
+msgstr "Үй тапшырмасын тапшыруу"
+
+#: .\lms\models.py:262
+msgid "Сдачи ДЗ"
+msgstr "Үй тапшырмаларынын тапшырулушу"
+
+#: .\lms\models.py:274 .\templates\lms\my_homework_list.html:48
+msgid "Не сдано"
+msgstr "Тапшырылган эмес"
+
+#: .\lms\models.py:275
+msgid "Частично"
+msgstr "Жарым-жартылай"
+
+#: .\lms\models.py:277
+msgid "Отлично"
+msgstr "Эң жакшы"
+
+#: .\lms\models.py:286 .\templates\lms\my_homework_list.html:20
+msgid "Оценка"
+msgstr "Баа"
+
+#: .\lms\models.py:297
+msgid "Проверил"
+msgstr "Текшерген"
+
+#: .\lms\models.py:299
+msgid "Проверено"
+msgstr "Текшерилген"
+
+#: .\lms\models.py:302 .\templates\base.html:68 .\templates\base.html:159
+#: .\templates\lms\submissions_list.html:4
+msgid "Проверка ДЗ"
+msgstr "Үй тапшырмасын текшерүү"
+
+#: .\lms\models.py:303
+msgid "Проверки ДЗ"
+msgstr "Үй тапшырмаларын текшерүүлөр"
+
+#: .\templates\analytics\dashboard.html:4
+#: .\templates\analytics\dashboard.html:15 .\templates\base.html:56
+#: .\templates\base.html:147
+msgid "Дашборд"
+msgstr "Башкы такта"
+
+#: .\templates\analytics\dashboard.html:18
+msgid "Экспорт в Excel"
+msgstr "Excelге экспорт"
+
+#: .\templates\analytics\dashboard.html:25
+msgid "Активных студентов"
+msgstr "Активдүү студенттер"
+
+#: .\templates\analytics\dashboard.html:29
+msgid "Активных групп"
+msgstr "Активдүү группалар"
+
+#: .\templates\analytics\dashboard.html:33
+msgid "Лидов в работе"
+msgstr "Иштеги лиддер"
+
+#: .\templates\analytics\dashboard.html:37
+msgid "Выручка за месяц"
+msgstr "Айлык түшкөн акча"
+
+#: .\templates\analytics\dashboard.html:38
+#: .\templates\crm\expenses_list.html:41 .\templates\crm\finance_report.html:43
+#: .\templates\crm\finance_report.html:49
+#: .\templates\crm\finance_report.html:55
+#: .\templates\crm\finance_report.html:74
+#: .\templates\crm\finance_report.html:92 .\templates\crm\payments_list.html:45
+#: .\templates\crm\student_detail.html:169 .\templates\crm\tariffs_list.html:42
+msgid "сом"
+msgstr "сом"
+
+#: .\templates\analytics\dashboard.html:46
+msgid "Воронка лидов"
+msgstr "Лиддердин воронкасы"
+
+#: .\templates\analytics\dashboard.html:53
+msgid "Студенты по направлениям"
+msgstr "Багыттар боюнча студенттер"
+
+#: .\templates\analytics\dashboard.html:59
+msgid "Нет данных."
+msgstr "Маалымат жок."
+
+#: .\templates\analytics\dashboard.html:69
+msgid "Посещаемость (30 дней)"
+msgstr "Катышуу (30 күн)"
+
+#: .\templates\analytics\dashboard.html:100
+#, python-format
+msgid "Всего отметок: %(total)s"
+msgstr "Бардык белгилер: %(total)s"
+
+#: .\templates\analytics\dashboard.html:104
+msgid "За последние 30 дней посещаемость не отмечалась."
+msgstr "Акыркы 30 күндө катышуу белгиленген эмес."
+
+#: .\templates\analytics\dashboard.html:109
+msgid "Прогресс групп"
+msgstr "Группалардын прогресси"
+
+#: .\templates\analytics\dashboard.html:132
+msgid "не начат"
+msgstr "башталган эмес"
+
+#: .\templates\analytics\dashboard.html:140
+msgid "Активных групп нет."
+msgstr "Активдүү группалар жок."
+
+#: .\templates\base.html:7 .\templates\base.html:185
+msgid "Учебный центр Куршаб"
+msgstr "Куршаб окуу борбору"
+
+#: .\templates\base.html:49
+msgid "Куршаб · Учебный центр"
+msgstr "Куршаб · Окуу борбору"
+
+#: .\templates\base.html:64 .\templates\base.html:155
+msgid "Отчёт"
+msgstr "Отчёт"
+
+#: .\templates\base.html:66 .\templates\base.html:157
+#: .\templates\users\home.html:62
+msgid "Мои группы"
+msgstr "Менин группаларым"
+
+#: .\templates\base.html:70 .\templates\base.html:161
+#: .\templates\lms\homework_submit.html:12
+msgid "Мои ДЗ"
+msgstr "Менин үй тапшырмаларым"
+
+#: .\templates\base.html:82
+msgid "Сменить язык"
+msgstr "Тилди алмаштыруу"
+
+#: .\templates\base.html:107
+#: .\templates\notifications\notifications_list.html:4
+#: .\templates\notifications\notifications_list.html:10
+msgid "Уведомления"
+msgstr "Билдирүүлөр"
+
+#: .\templates\base.html:121 .\templates\base.html:170
+msgid "Выйти"
+msgstr "Чыгуу"
+
+#: .\templates\base.html:135 .\templates\users\login.html:37
+msgid "Войти"
+msgstr "Кирүү"
+
+#: .\templates\crm\expenses_list.html:14
+msgid "Новый расход"
+msgstr "Жаңы чыгаша"
+
+#: .\templates\crm\expenses_list.html:26 .\templates\crm\payments_list.html:27
+#: .\templates\crm\student_detail.html:160
+msgid "Сумма"
+msgstr "Сумма"
+
+#: .\templates\crm\expenses_list.html:59
+msgid "Расходов пока нет. Нажми «+ Новый расход», чтобы добавить первый."
+msgstr ""
+"Азырынча чыгашалар жок. Биринчисин кошуу үчүн «+ Жаңы чыгаша» баскычын "
+"басыңыз."
+
+#: .\templates\crm\finance_report.html:4 .\templates\crm\finance_report.html:9
+msgid "Финансовый отчёт"
+msgstr "Финансылык отчёт"
+
+#: .\templates\crm\finance_report.html:20
+msgid "по"
+msgstr "чейин"
+
+#: .\templates\crm\finance_report.html:26 .\templates\crm\lead_detail.html:98
+#: .\templates\crm\students_list.html:58 .\templates\lms\lessons_list.html:28
+#: .\templates\lms\submissions_list.html:28
+msgid "Применить"
+msgstr "Колдонуу"
+
+#: .\templates\crm\finance_report.html:30 .\templates\lms\lessons_list.html:31
+#: .\templates\lms\submissions_list.html:31
+msgid "Сбросить"
+msgstr "Жокко чыгаруу"
+
+#: .\templates\crm\finance_report.html:34
+msgid "Период:"
+msgstr "Мезгил:"
+
+#: .\templates\crm\finance_report.html:41
+msgid "Выручка"
+msgstr "Түшкөн акча"
+
+#: .\templates\crm\finance_report.html:53
+msgid "Прибыль"
+msgstr "Пайда"
+
+#: .\templates\crm\finance_report.html:65
+msgid "Выручка по направлениям"
+msgstr "Багыттар боюнча түшкөн акча"
+
+#: .\templates\crm\finance_report.html:71
+msgid "Без направления"
+msgstr "Багытсыз"
+
+#: .\templates\crm\finance_report.html:80
+msgid "За выбранный период оплат нет."
+msgstr "Тандалган мезгилде төлөмдөр жок."
+
+#: .\templates\crm\finance_report.html:86
+msgid "Расходы по категориям"
+msgstr "Категориялар боюнча чыгашалар"
+
+#: .\templates\crm\finance_report.html:97
+msgid "За выбранный период расходов нет."
+msgstr "Тандалган мезгилде чыгашалар жок."
+
+#: .\templates\crm\lead_detail.html:4 .\templates\crm\lead_form.html:4
+#: .\templates\crm\leads_list.html:4 .\templates\crm\student_form.html:4
+#: .\templates\crm\students_list.html:4 .\templates\users\home.html:4
+#: .\templates\users\login.html:4
+msgid "Куршаб"
+msgstr "Куршаб"
+
+#: .\templates\crm\lead_detail.html:25 .\templates\crm\lead_form.html:11
+msgid "К списку лидов"
+msgstr "Лиддер тизмесине"
+
+#: .\templates\crm\lead_detail.html:46
+#, python-format
+msgid "%(age)s лет"
+msgstr "%(age)s жаш"
+
+#: .\templates\crm\lead_detail.html:78
+msgid "Текущий статус"
+msgstr "Учурдагы статус"
+
+#: .\templates\crm\lead_detail.html:87
+msgid "Изменить статус"
+msgstr "Статусту өзгөртүү"
+
+#: .\templates\crm\lead_detail.html:109
+msgid "Зачислить как студента"
+msgstr "Студент катары кабыл алуу"
+
+#: .\templates\crm\lead_detail.html:111
+msgid "Будет создан аккаунт студента, и лид перейдёт в статус «Учится»."
+msgstr "Студенттин аккаунту түзүлүп, лид «Окуп жатат» статусуна өтөт."
+
+#: .\templates\crm\lead_detail.html:116
+msgid "Создать аккаунт студента из этого лида?"
+msgstr "Бул лиддерден студенттин аккаунтун түзөсүзбү?"
+
+#: .\templates\crm\lead_detail.html:120
+msgid "Зачислить"
+msgstr "Кабыл алуу"
+
+#: .\templates\crm\lead_detail.html:129
+msgid "Уже зачислен"
+msgstr "Буга чейин кабыл алынган"
+
+#: .\templates\crm\lead_detail.html:131
+msgid "Этот лид уже сконвертирован в студента."
+msgstr "Бул лид буга чейин студентке айландырылган."
+
+#: .\templates\crm\lead_detail.html:139
+msgid ""
+"Кнопка «Зачислить как студента» появится, когда статус лида станет «Оплатил»."
+msgstr ""
+"«Студент катары кабыл алуу» баскычы лиддин статусу «Төлөгөн» болгондо пайда "
+"болот."
+
+#: .\templates\crm\lead_detail.html:150
+msgid "Добавить взаимодействие"
+msgstr "Аракеттешүү кошуу"
+
+#: .\templates\crm\lead_detail.html:163
+msgid "Добавить"
+msgstr "Кошуу"
+
+#: .\templates\crm\lead_detail.html:170
+msgid "История взаимодействий"
+msgstr "Аракеттешүүлөрдүн тарыхы"
+
+#: .\templates\crm\lead_detail.html:195
+msgid "Взаимодействий пока нет"
+msgstr "Азырынча аракеттешүүлөр жок"
+
+#: .\templates\crm\lead_form.html:4 .\templates\crm\lead_form.html:15
+#: .\templates\crm\leads_list.html:12
+msgid "Новый лид"
+msgstr "Жаңы лид"
+
+#: .\templates\crm\lead_form.html:22
+msgid "Имя и фамилия"
+msgstr "Аты-жөнү"
+
+#: .\templates\crm\lead_form.html:69 .\templates\crm\student_detail.html:88
+msgid "Сохранить"
+msgstr "Сактоо"
+
+#: .\templates\crm\lead_form.html:73 .\templates\crm\student_detail.html:92
+#: .\templates\crm\student_form.html:83
+#: .\templates\lms\group_conduct_lesson.html:118
+#: .\templates\lms\homework_submit.html:145
+msgid "Отмена"
+msgstr "Жокко чыгаруу"
+
+#: .\templates\crm\leads_list.html:19 .\templates\crm\students_list.html:17
+msgid "Всего"
+msgstr "Бардыгы"
+
+#: .\templates\crm\leads_list.html:37 .\templates\crm\students_list.html:32
+msgid "Поиск по имени или телефону"
+msgstr "Аты же телефон боюнча издөө"
+
+#: .\templates\crm\leads_list.html:40
+msgid "Найти"
+msgstr "Табуу"
+
+#: .\templates\crm\leads_list.html:51 .\templates\crm\student_form.html:23
+#: .\users\models.py:41
+msgid "Имя"
+msgstr "Аты"
+
+#: .\templates\crm\leads_list.html:82
+msgid "Лидов пока нет"
+msgstr "Азырынча лиддер жок"
+
+#: .\templates\crm\leads_list.html:83
+msgid "Нажмите «Новый лид», чтобы добавить первого"
+msgstr "Биринчисин кошуу үчүн «Жаңы лид» баскычын басыңыз"
+
+#: .\templates\crm\payments_list.html:14
+msgid "Новая оплата"
+msgstr "Жаңы төлөм"
+
+#: .\templates\crm\payments_list.html:29
+msgid "Период"
+msgstr "Мезгил"
+
+#: .\templates\crm\payments_list.html:59
+msgid "Оплат пока нет. Нажми «+ Новая оплата», чтобы добавить первую."
+msgstr ""
+"Азырынча төлөмдөр жок. Биринчисин кошуу үчүн «+ Жаңы төлөм» баскычын басыңыз."
+
+#: .\templates\crm\student_detail.html:4
+msgid "Карточка студента"
+msgstr "Студенттин картасы"
+
+#: .\templates\crm\student_detail.html:11
+msgid "Все студенты"
+msgstr "Бардык студенттер"
+
+#: .\templates\crm\student_detail.html:69
+msgid "Сменить статус"
+msgstr "Статусту өзгөртүү"
+
+#: .\templates\crm\student_detail.html:102
+msgid "Личная информация"
+msgstr "Жеке маалымат"
+
+#: .\templates\crm\student_detail.html:106
+msgid "Дата рождения:"
+msgstr "Туулган күнү:"
+
+#: .\templates\crm\student_detail.html:112
+msgid "Родитель:"
+msgstr "Ата-энеси:"
+
+#: .\templates\crm\student_detail.html:118
+msgid "Телефон родителя:"
+msgstr "Ата-энесинин телефону:"
+
+#: .\templates\crm\student_detail.html:123
+msgid "Язык:"
+msgstr "Тил:"
+
+#: .\templates\crm\student_detail.html:127
+msgid "Дата создания:"
+msgstr "Түзүлгөн күнү:"
+
+#: .\templates\crm\student_detail.html:146
+msgid "Студент пока не зачислен ни в одну группу."
+msgstr "Студент азырынча эч бир группага кабыл алынган эмес."
+
+#: .\templates\crm\student_detail.html:154
+msgid "История оплат"
+msgstr "Төлөмдөрдүн тарыхы"
+
+#: .\templates\crm\student_detail.html:162
+msgid "Способ"
+msgstr "Ыкмасы"
+
+#: .\templates\crm\student_detail.html:177
+msgid "Оплат пока нет."
+msgstr "Азырынча төлөмдөр жок."
+
+#: .\templates\crm\student_form.html:4 .\templates\crm\student_form.html:15
+#: .\templates\crm\students_list.html:11
+msgid "Новый студент"
+msgstr "Жаңы студент"
+
+#: .\templates\crm\student_form.html:11
+msgid "К списку студентов"
+msgstr "Студенттер тизмесине"
+
+#: .\templates\crm\student_form.html:30 .\users\models.py:42
+msgid "Фамилия"
+msgstr "Фамилиясы"
+
+#: .\templates\crm\student_form.html:47 .\templates\users\login.html:30
+msgid "Пароль"
+msgstr "Сырсөз"
+
+#: .\templates\crm\student_form.html:49
+msgid "Студент будет входить с этим паролем"
+msgstr "Студент ушул сырсөз менен кирет"
+
+#: .\templates\crm\student_form.html:79
+msgid "Создать студента"
+msgstr "Студент түзүү"
+
+#: .\templates\crm\students_list.html:36 .\templates\lms\lessons_list.html:18
+msgid "Все направления"
+msgstr "Бардык багыттар"
+
+#: .\templates\crm\students_list.html:45
+msgid "Все группы"
+msgstr "Бардык группалар"
+
+#: .\templates\crm\students_list.html:74
+msgid "Зачислен"
+msgstr "Кабыл алынган"
+
+#: .\templates\crm\students_list.html:102
+msgid "Студентов пока нет"
+msgstr "Азырынча студенттер жок"
+
+#: .\templates\crm\students_list.html:103
+msgid "Нажмите «Новый студент», чтобы добавить первого"
+msgstr "Биринчисин кошуу үчүн «Жаңы студент» баскычын басыңыз"
+
+#: .\templates\crm\tariffs_list.html:14
+msgid "Новый тариф"
+msgstr "Жаңы тариф"
+
+#: .\templates\crm\tariffs_list.html:26
+msgid "Длительность"
+msgstr "Узактыгы"
+
+#: .\templates\crm\tariffs_list.html:27
+msgid "Цена"
+msgstr "Баасы"
+
+#: .\templates\crm\tariffs_list.html:39
+#, python-format
+msgid "%(months)s мес. (%(kind)s)"
+msgstr "%(months)s ай (%(kind)s)"
+
+#: .\templates\crm\tariffs_list.html:57
+msgid "Тарифов пока нет. Нажми «+ Новый тариф», чтобы добавить первый."
+msgstr ""
+"Азырынча тарифтер жок. Биринчисин кошуу үчүн «+ Жаңы тариф» баскычын басыңыз."
+
+#: .\templates\lms\group_conduct_lesson.html:12
+#, python-format
+msgid "← Карточка группы «%(name)s»"
+msgstr "← «%(name)s» группасынын картасы"
+
+#: .\templates\lms\group_conduct_lesson.html:19
+#, python-format
+msgid "%(direction)s · Группа «%(name)s»"
+msgstr "%(direction)s · «%(name)s» группасы"
+
+#: .\templates\lms\group_conduct_lesson.html:26
+msgid "Проектный урок"
+msgstr "Долбоордук сабак"
+
+#: .\templates\lms\group_conduct_lesson.html:46
+msgid "Сценарий урока"
+msgstr "Сабактын сценарийи"
+
+#: .\templates\lms\group_conduct_lesson.html:51
+msgid "Сценарий ещё не заполнен. Можно добавить его через админ-панель."
+msgstr ""
+"Сценарий азырынча толтурулган эмес. Аны админ-панель аркылуу кошсо болот."
+
+#: .\templates\lms\group_conduct_lesson.html:96
+msgid "В группе пока нет студентов. Добавьте их в карточке группы."
+msgstr "Группада азырынча студенттер жок. Аларды группанын картасында кошуңуз."
+
+#: .\templates\lms\group_conduct_lesson.html:103
+msgid "Комментарий по уроку (необязательно)"
+msgstr "Сабак боюнча комментарий (милдеттүү эмес)"
+
+#: .\templates\lms\group_conduct_lesson.html:106
+msgid "Что прошло хорошо, что нет, замечания по студентам..."
+msgstr "Эмне жакшы өттү, эмне жок, студенттер боюнча эскертүүлөр..."
+
+#: .\templates\lms\group_conduct_lesson.html:114
+msgid "Завершить урок"
+msgstr "Сабакты аяктоо"
+
+#: .\templates\lms\group_conduct_lesson.html:123
+msgid ""
+"После завершения: запись будет добавлена в журнал, посещаемость сохранена, "
+"группа автоматически перейдёт к следующему уроку."
+msgstr ""
+"Аяктагандан кийин: журналга жазуу кошулат, катышуу сакталат, группа кийинки "
+"сабакка автоматтык түрдө өтөт."
+
+#: .\templates\lms\groups_list.html:14
+msgid "Новая группа"
+msgstr "Жаңы группа"
+
+#: .\templates\lms\groups_list.html:27
+msgid "Студентов"
+msgstr "Студенттер"
+
+#: .\templates\lms\groups_list.html:50
+#, python-format
+msgid "до %(max)s"
+msgstr "%(max)s чейин"
+
+#: .\templates\lms\groups_list.html:67
+msgid "Групп пока нет. Нажми «+ Новая группа», чтобы добавить первую."
+msgstr ""
+"Азырынча группалар жок. Биринчисин кошуу үчүн «+ Жаңы группа» баскычын "
+"басыңыз."
+
+#: .\templates\lms\homework_submit.html:4
+msgid "ДЗ"
+msgstr "Үй тапшырмасы"
+
+#: .\templates\lms\homework_submit.html:25
+#, python-format
+msgid "Срок сдачи: <span class=\"font-medium\">%(days)s дн.</span> от выдачи"
+msgstr ""
+"Тапшыруу мөөнөтү: <span class=\"font-medium\">%(days)s күн</span> "
+"берилгенден тартып"
+
+#: .\templates\lms\homework_submit.html:43
+msgid "Задание"
+msgstr "Тапшырма"
+
+#: .\templates\lms\homework_submit.html:47
+msgid "Описание задания пока не заполнено."
+msgstr "Тапшырманын сүрөттөмөсү азырынча толтурулган эмес."
+
+#: .\templates\lms\homework_submit.html:55
+msgid "Ваша работа"
+msgstr "Сиздин ишиңиз"
+
+#: .\templates\lms\homework_submit.html:58
+msgid "Статус:"
+msgstr "Статусу:"
+
+#: .\templates\lms\homework_submit.html:70
+msgid "Сдано:"
+msgstr "Тапшырылган:"
+
+#: .\templates\lms\homework_submit.html:75
+msgid "Оценка:"
+msgstr "Баа:"
+
+#: .\templates\lms\homework_submit.html:78
+msgid "Комментарий:"
+msgstr "Комментарий:"
+
+#: .\templates\lms\homework_submit.html:91
+msgid "Обновить работу"
+msgstr "Ишти жаңылоо"
+
+#: .\templates\lms\homework_submit.html:91
+msgid "Сдать работу"
+msgstr "Ишти тапшыруу"
+
+#: .\templates\lms\homework_submit.html:134
+msgid "Заполни хотя бы одно поле: текст, файл или ссылка."
+msgstr "Жок дегенде бир талааны толтуруңуз: текст, файл же шилтеме."
+
+#: .\templates\lms\homework_submit.html:141
+msgid "Обновить"
+msgstr "Жаңылоо"
+
+#: .\templates\lms\homework_submit.html:141
+msgid "Отправить на проверку"
+msgstr "Текшерүүгө жөнөтүү"
+
+#: .\templates\lms\lessons_list.html:60
+msgid "Проект"
+msgstr "Долбоор"
+
+#: .\templates\lms\lessons_list.html:62
+msgid "Обычный"
+msgstr "Кадимки"
+
+#: .\templates\lms\lessons_list.html:71
+msgid ""
+"Уроков пока нет. Уроки можно добавить через <a href=\"/admin/lms/lesson/\" "
+"class=\"text-blue-600 hover:underline\">админ-панель</a>."
+msgstr ""
+"Азырынча сабактар жок. Сабактарды <a href=\"/admin/lms/lesson/\" "
+"class=\"text-blue-600 hover:underline\">админ-панель</a> аркылуу кошсо болот."
+
+#: .\templates\lms\my_homework_list.html:4
+#: .\templates\lms\my_homework_list.html:9 .\templates\users\home.html:78
+msgid "Мои домашние задания"
+msgstr "Менин үй тапшырмаларым"
+
+#: .\templates\lms\my_homework_list.html:21
+#: .\templates\lms\submissions_list.html:47
+msgid "Действие"
+msgstr "Аракет"
+
+#: .\templates\lms\my_homework_list.html:62
+#: .\templates\notifications\notifications_list.html:45
+msgid "Открыть"
+msgstr "Ачуу"
+
+#: .\templates\lms\my_homework_list.html:64
+msgid "Сдать"
+msgstr "Тапшыруу"
+
+#: .\templates\lms\my_homework_list.html:74
+msgid ""
+"Домашних заданий пока нет. Возможно, вы ещё не зачислены ни в одну группу."
+msgstr ""
+"Азырынча үй тапшырмалары жок. Балким, сиз эч бир группага кабыл алынган "
+"эмессиз."
+
+#: .\templates\lms\submissions_list.html:9 .\templates\users\home.html:66
+msgid "Проверка домашних заданий"
+msgstr "Үй тапшырмаларын текшерүү"
+
+#: .\templates\lms\submissions_list.html:18
+msgid "Все статусы"
+msgstr "Бардык статустар"
+
+#: .\templates\lms\submissions_list.html:85
+msgid "Проверить"
+msgstr "Текшерүү"
+
+#: .\templates\lms\submissions_list.html:94
+msgid "Сданных работ пока нет."
+msgstr "Азырынча тапшырылган иштер жок."
+
+#: .\templates\notifications\notifications_list.html:16
+msgid "Пометить всё прочитанным"
+msgstr "Бардыгын окулду деп белгилөө"
+
+#: .\templates\notifications\notifications_list.html:31
+msgid "новое"
+msgstr "жаңы"
+
+#: .\templates\notifications\notifications_list.html:45
+msgid "Прочитано"
+msgstr "Окулду"
+
+#: .\templates\notifications\notifications_list.html:54
+msgid "У вас пока нет уведомлений."
+msgstr "Сизде азырынча билдирүүлөр жок."
+
+#: .\templates\users\home.html:4
+msgid "Главная"
+msgstr "Башкы бет"
+
+#: .\templates\users\home.html:11
+#, python-format
+msgid "Добро пожаловать, %(name)s!"
+msgstr "Кош келиңиз, %(name)s!"
+
+#: .\templates\users\home.html:14
+msgid "Ваша роль:"
+msgstr "Сиздин ролуңуз:"
+
+#: .\templates\users\home.html:22 .\templates\users\home.html:28
+msgid "CRM"
+msgstr "CRM"
+
+#: .\templates\users\home.html:23
+msgid "Лиды и воронка"
+msgstr "Лиддер жана воронка"
+
+#: .\templates\users\home.html:24
+msgid "Новые клиенты, история"
+msgstr "Жаңы кардарлар, тарых"
+
+#: .\templates\users\home.html:30 .\templates\users\home.html:36
+#: .\templates\users\home.html:42 .\templates\users\home.html:48
+#: .\templates\users\home.html:63 .\templates\users\home.html:67
+#: .\templates\users\home.html:75 .\templates\users\home.html:79
+#: .\templates\users\home.html:87 .\templates\users\home.html:91
+msgid "Скоро"
+msgstr "Жакында"
+
+#: .\templates\users\home.html:34
+msgid "LMS"
+msgstr "LMS"
+
+#: .\templates\users\home.html:40
+msgid "Финансы"
+msgstr "Финансы"
+
+#: .\templates\users\home.html:41
+msgid "Оплаты и расходы"
+msgstr "Төлөмдөр жана чыгашалар"
+
+#: .\templates\users\home.html:46
+msgid "Аналитика"
+msgstr "Аналитика"
+
+#: .\templates\users\home.html:47
+msgid "Дашборд и отчёты"
+msgstr "Башкы такта жана отчёттор"
+
+#: .\templates\users\home.html:52
+msgid "Настройки"
+msgstr "Жөндөөлөр"
+
+#: .\templates\users\home.html:53
+msgid "Панель администратора"
+msgstr "Администратор панели"
+
+#: .\templates\users\home.html:54
+msgid "Пользователи, направления, уроки"
+msgstr "Колдонуучулар, багыттар, сабактар"
+
+#: .\templates\users\home.html:74
+msgid "Мой курс"
+msgstr "Менин курсум"
+
+#: .\templates\users\home.html:86
+msgid "Прогресс ребёнка"
+msgstr "Баланын прогресси"
+
+#: .\templates\users\login.html:4
+msgid "Вход"
+msgstr "Кирүү"
+
+#: .\templates\users\login.html:10
+msgid "Вход в систему"
+msgstr "Системага кирүү"
+
+#: .\templates\users\login.html:15
+msgid "Неверный телефон или пароль."
+msgstr "Туура эмес телефон же сырсөз."
+
+#: .\users\models.py:10
+msgid "Администратор"
+msgstr "Администратор"
+
+#: .\users\models.py:13 .\users\models.py:71
+msgid "Родитель"
+msgstr "Ата-эне"
+
+#: .\users\models.py:16
+msgid "Кыргызча"
+msgstr "Кыргызча"
+
+#: .\users\models.py:17
+msgid "Русский"
+msgstr "Русский"
+
+#: .\users\models.py:21
+msgid "Email"
+msgstr "Email"
+
+#: .\users\models.py:27
+msgid "Формат: +996XXXXXXXXX"
+msgstr "Формат: +996XXXXXXXXX"
+
+#: .\users\models.py:30
+msgid "Роль"
+msgstr "Ролу"
+
+#: .\users\models.py:36
+msgid "Язык интерфейса"
+msgstr "Интерфейс тили"
+
+#: .\users\models.py:44
+msgid "Дата создания"
+msgstr "Түзүлгөн күнү"
+
+#: .\users\models.py:45
+msgid "Дата обновления"
+msgstr "Жаңыртылган күнү"
+
+#: .\users\models.py:55
+msgid "Пользователи"
+msgstr "Колдонуучулар"
+
+#: .\users\models.py:80
+msgid "Дата привязки"
+msgstr "Байланыштырылган күнү"
+
+#: .\users\models.py:83
+msgid "Связь родитель-студент"
+msgstr "Ата-эне-студент байланышы"
+
+#: .\users\models.py:84
+msgid "Связи родитель-студент"
+msgstr "Ата-эне-студент байланыштары"

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Тарифы" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- Шапка -->
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold" style="color: #1A2744;">{% trans "Тарифы" %}</h1>
+        <a href="{% url 'crm:tariff_create' %}"
+   class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+    + {% trans "Новый тариф" %}
+</a>
+    </div>
+
+    <!-- Таблица тарифов -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        {% if tariffs %}
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-left text-gray-600 border-b">
+                    <tr>
+                        <th class="px-4 py-3">{% trans "Название" %}</th>
+                        <th class="px-4 py-3">{% trans "Направление" %}</th>
+                        <th class="px-4 py-3">{% trans "Длительность" %}</th>
+                        <th class="px-4 py-3">{% trans "Цена" %}</th>
+                        <th class="px-4 py-3">{% trans "Статус" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in tariffs %}
+                        <tr class="border-b last:border-b-0 hover:bg-gray-50">
+                            <td class="px-4 py-3 font-medium text-gray-900">{{ t.name }}</td>
+                            <td class="px-4 py-3 text-gray-700">
+                                {{ t.direction.name|default:"—" }}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">
+    {% blocktrans with months=t.months_covered kind=t.get_kind_display %}{{ months }} мес. ({{ kind }}){% endblocktrans %}
+</td>
+                            <td class="px-4 py-3 font-medium text-gray-900">
+                                {{ t.price }} {% trans "сом" %}
+                            </td>
+                            <td class="px-4 py-3">
+                                {% if t.is_active %}
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium">{% trans "Активен" %}</span>
+                                {% else %}
+                                    <span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-medium">{% trans "Архив" %}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="p-8 text-center text-gray-500">
+                {% trans "Тарифов пока нет. Нажми «+ Новый тариф», чтобы добавить первый." %}
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

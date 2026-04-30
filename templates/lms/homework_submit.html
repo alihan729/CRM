@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ homework.lesson.title_ru }} — {% trans "ДЗ" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-6">
+
+    <!-- Хлебные крошки -->
+    <div class="mb-4 text-sm text-gray-600">
+        <a href="{% url 'lms:my_homework_list' %}" class="text-blue-600 hover:underline">
+            ← {% trans "Мои ДЗ" %}
+        </a>
+    </div>
+
+    <!-- Шапка -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <p class="text-sm text-gray-500 mb-1">
+            {{ homework.lesson.direction.name }} · {% trans "Урок" %} №{{ homework.lesson.number }}
+        </p>
+        <h1 class="text-2xl font-bold" style="color: #1A2744;">
+            {{ homework.lesson.title_ru }}
+        </h1>
+        <p class="text-sm text-gray-600 mt-2">
+            {% blocktrans with days=homework.deadline_days %}Срок сдачи: <span class="font-medium">{{ days }} дн.</span> от выдачи{% endblocktrans %}
+        </p>
+    </div>
+
+    <!-- Сообщения -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-4 p-3 rounded-lg
+                {% if message.tags == 'success' %}bg-green-100 text-green-800
+                {% elif message.tags == 'error' %}bg-red-100 text-red-800
+                {% else %}bg-blue-100 text-blue-800{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Описание задания -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-3" style="color: #1A2744;">📚 {% trans "Задание" %}</h2>
+        {% if homework.description_ru %}
+            <div class="text-gray-800 whitespace-pre-wrap">{{ homework.description_ru }}</div>
+        {% else %}
+            <p class="text-gray-500 text-sm italic">{% trans "Описание задания пока не заполнено." %}</p>
+        {% endif %}
+    </div>
+
+    <!-- Если уже есть сдача -->
+    {% if submission %}
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-lg font-semibold mb-3" style="color: #1A2744;">
+                📋 {% trans "Ваша работа" %}
+            </h2>
+            <p class="text-sm mb-2">
+                {% trans "Статус:" %}
+                {% if submission.status == 'on_review' %}
+                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs font-medium">{% trans "На проверке" %}</span>
+                {% elif submission.status == 'accepted' %}
+                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium">{% trans "Принято" %}</span>
+                {% elif submission.status == 'rework' %}
+                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs font-medium">{% trans "Доработать" %}</span>
+                {% else %}
+                    <span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-medium">{{ submission.get_status_display }}</span>
+                {% endif %}
+            </p>
+            {% if submission.submitted_at %}
+                <p class="text-xs text-gray-500 mb-3">{% trans "Сдано:" %} {{ submission.submitted_at|date:"d.m.Y H:i" }}</p>
+            {% endif %}
+
+            {% if submission.review %}
+                <div class="mt-3 p-3 bg-gray-50 rounded">
+                    <p class="text-sm font-medium mb-1">{% trans "Оценка:" %} <span style="color: #059669;">{{ submission.review.get_grade_display }}</span></p>
+                    {% if submission.review.comment %}
+                        <p class="text-sm text-gray-700 mt-2 whitespace-pre-wrap">
+                            <span class="font-medium">{% trans "Комментарий:" %}</span>
+                            {{ submission.review.comment }}
+                        </p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <!-- Форма сдачи -->
+    <form method="post" enctype="multipart/form-data" class="bg-white rounded-lg shadow p-6 space-y-4">
+        {% csrf_token %}
+        <h2 class="text-lg font-semibold" style="color: #1A2744;">
+            {% if submission %}{% trans "Обновить работу" %}{% else %}{% trans "Сдать работу" %}{% endif %}
+        </h2>
+
+        {% if form.non_field_errors %}
+            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm text-red-800">
+                {{ form.non_field_errors.0 }}
+            </div>
+        {% endif %}
+
+        <!-- Текст ответа -->
+        <div>
+            <label for="{{ form.content.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.content.label }}
+            </label>
+            {{ form.content }}
+            {% if form.content.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.content.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Файл -->
+        <div>
+            <label for="{{ form.file.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.file.label }}
+            </label>
+            {{ form.file }}
+            {% if form.file.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.file.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Ссылка -->
+        <div>
+            <label for="{{ form.link.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.link.label }}
+            </label>
+            {{ form.link }}
+            {% if form.link.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.link.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <p class="text-xs text-gray-500">
+            ℹ️ {% trans "Заполни хотя бы одно поле: текст, файл или ссылка." %}
+        </p>
+
+        <!-- Кнопки -->
+        <div class="flex gap-3 pt-4 border-t">
+            <button type="submit"
+                    class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                {% if submission %}{% trans "Обновить" %}{% else %}{% trans "Отправить на проверку" %}{% endif %}
+            </button>
+            <a href="{% url 'lms:my_homework_list' %}"
+               class="bg-gray-200 text-gray-800 px-5 py-2 rounded-lg hover:bg-gray-300 transition">
+                {% trans "Отмена" %}
+            </a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Урок №{{ lesson.number }} — {{ lesson.title_ru }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-6">
+
+    <!-- Хлебные крошки -->
+    <div class="mb-4 text-sm text-gray-600">
+        <a href="{% url 'lms:lessons_list' %}" class="text-blue-600 hover:underline">← Все уроки</a>
+    </div>
+
+    <!-- Шапка урока -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <div class="flex items-start justify-between">
+            <div>
+                <p class="text-sm text-gray-500 mb-1">
+                    {{ lesson.direction.name }} · Урок №{{ lesson.number }}
+                </p>
+                <h1 class="text-2xl font-bold" style="color: #1A2744;">{{ lesson.title_ru }}</h1>
+                {% if lesson.title_ky %}
+                    <p class="text-gray-500 mt-1">{{ lesson.title_ky }}</p>
+                {% endif %}
+            </div>
+            {% if lesson.is_project %}
+                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">
+                    Проектный урок
+                </span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Сценарий для преподавателя -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">
+            Сценарий для преподавателя (RU)
+        </h2>
+        {% if lesson.teacher_scenario_ru %}
+            <div class="prose max-w-none text-gray-800 whitespace-pre-wrap">{{ lesson.teacher_scenario_ru }}</div>
+        {% else %}
+            <p class="text-gray-500 text-sm italic">Сценарий ещё не заполнен.</p>
+        {% endif %}
+    </div>
+
+    <!-- Материал для студента -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">
+            Материал для студента (RU)
+        </h2>
+        {% if lesson.student_content_ru %}
+            <div class="prose max-w-none text-gray-800 whitespace-pre-wrap">{{ lesson.student_content_ru }}</div>
+        {% else %}
+            <p class="text-gray-500 text-sm italic">Материал ещё не заполнен.</p>
+        {% endif %}
+    </div>
+
+    <!-- Кыргызская версия (свёрнуто) -->
+    {% if lesson.teacher_scenario_ky or lesson.student_content_ky %}
+        <details class="bg-white rounded-lg shadow p-6">
+            <summary class="cursor-pointer font-semibold" style="color: #1A2744;">
+                Версия на кыргызском (KY)
+            </summary>
+            <div class="mt-4 space-y-4">
+                {% if lesson.teacher_scenario_ky %}
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-700 mb-2">Сценарий для преподавателя (KY)</h3>
+                        <div class="text-gray-800 whitespace-pre-wrap">{{ lesson.teacher_scenario_ky }}</div>
+                    </div>
+                {% endif %}
+                {% if lesson.student_content_ky %}
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-700 mb-2">Материал для студента (KY)</h3>
+                        <div class="text-gray-800 whitespace-pre-wrap">{{ lesson.student_content_ky }}</div>
+                    </div>
+                {% endif %}
+            </div>
+        </details>
+    {% endif %}
+
+</div>
+{% endblock %}

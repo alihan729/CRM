@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Финансовый отчёт" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-6">
+
+    <h1 class="text-2xl font-bold mb-6" style="color: #1A2744;">{% trans "Финансовый отчёт" %}</h1>
+
+    <!-- Фильтр по периоду -->
+    <form method="get" class="bg-white rounded-lg shadow p-4 mb-6">
+        <div class="flex flex-wrap items-end gap-4">
+            <div>
+                <label for="start" class="block text-sm font-medium text-gray-700 mb-1">{% trans "Период с" %}</label>
+                <input type="date" name="start" id="start" value="{{ start_date|date:'Y-m-d' }}"
+                       class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+                <label for="end" class="block text-sm font-medium text-gray-700 mb-1">{% trans "по" %}</label>
+                <input type="date" name="end" id="end" value="{{ end_date|date:'Y-m-d' }}"
+                       class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <button type="submit"
+                    class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                {% trans "Применить" %}
+            </button>
+            <a href="{% url 'crm:finance_report' %}"
+               class="text-blue-600 hover:underline text-sm">
+                {% trans "Сбросить" %}
+            </a>
+        </div>
+        <p class="text-xs text-gray-500 mt-3">
+            {% trans "Период:" %} {{ start_date|date:"d.m.Y" }} — {{ end_date|date:"d.m.Y" }}
+        </p>
+    </form>
+
+    <!-- Карточки с итогами -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-white rounded-lg shadow p-5">
+            <p class="text-sm text-gray-600 mb-1">{% trans "Выручка" %}</p>
+            <p class="text-2xl font-bold" style="color: #059669;">
+                {{ revenue_total }} {% trans "сом" %}
+            </p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-5">
+            <p class="text-sm text-gray-600 mb-1">{% trans "Расходы" %}</p>
+            <p class="text-2xl font-bold text-red-600">
+                {{ expenses_total }} {% trans "сом" %}
+            </p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-5">
+            <p class="text-sm text-gray-600 mb-1">{% trans "Прибыль" %}</p>
+            <p class="text-2xl font-bold {% if profit >= 0 %}text-blue-700{% else %}text-red-600{% endif %}">
+                {{ profit }} {% trans "сом" %}
+            </p>
+        </div>
+    </div>
+
+    <!-- Две колонки -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Выручка по направлениям -->
+        <div class="bg-white rounded-lg shadow p-5">
+            <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">{% trans "Выручка по направлениям" %}</h2>
+            {% if revenue_by_direction %}
+                <ul class="space-y-2">
+                    {% for item in revenue_by_direction %}
+                        <li class="flex items-center justify-between border-b pb-2 last:border-b-0">
+                            <span class="text-gray-900">
+                                {{ item.tariff__direction__name|default:_("Без направления") }}
+                            </span>
+                            <span class="font-medium" style="color: #059669;">
+                                {{ item.total }} {% trans "сом" %}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-gray-500 text-sm">{% trans "За выбранный период оплат нет." %}</p>
+            {% endif %}
+        </div>
+
+        <!-- Расходы по категориям -->
+        <div class="bg-white rounded-lg shadow p-5">
+            <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">{% trans "Расходы по категориям" %}</h2>
+            {% if expenses_by_category %}
+                <ul class="space-y-2">
+                    {% for item in expenses_by_category %}
+                        <li class="flex items-center justify-between border-b pb-2 last:border-b-0">
+                            <span class="text-gray-900">{{ item.label }}</span>
+                            <span class="font-medium text-red-600">{{ item.total }} {% trans "сом" %}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-gray-500 text-sm">{% trans "За выбранный период расходов нет." %}</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

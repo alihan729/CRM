@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Оплаты" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- Шапка -->
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold" style="color: #1A2744;">{% trans "Оплаты" %}</h1>
+        <a href="{% url 'crm:payment_create' %}"
+   class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+    + {% trans "Новая оплата" %}
+</a>
+    </div>
+
+    <!-- Таблица оплат -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        {% if payments %}
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-left text-gray-600 border-b">
+                    <tr>
+                        <th class="px-4 py-3">{% trans "Дата" %}</th>
+                        <th class="px-4 py-3">{% trans "Студент" %}</th>
+                        <th class="px-4 py-3">{% trans "Тариф" %}</th>
+                        <th class="px-4 py-3">{% trans "Сумма" %}</th>
+                        <th class="px-4 py-3">{% trans "Тип" %}</th>
+                        <th class="px-4 py-3">{% trans "Период" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in payments %}
+                        <tr class="border-b last:border-b-0 hover:bg-gray-50">
+                            <td class="px-4 py-3 text-gray-700">
+                                {{ p.payment_date|date:"d.m.Y" }}
+                            </td>
+                            <td class="px-4 py-3 font-medium text-gray-900">
+                                {{ p.student.user.first_name }} {{ p.student.user.last_name }}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">
+                                {{ p.tariff.name|default:"—" }}
+                            </td>
+                            <td class="px-4 py-3 font-medium text-gray-900">
+                                {{ p.amount }} {% trans "сом" %}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">
+                                {{ p.get_payment_type_display }}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700 text-xs">
+                                {{ p.period_start|date:"d.m.Y" }} — {{ p.period_end|date:"d.m.Y" }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="p-8 text-center text-gray-500">
+                {% trans "Оплат пока нет. Нажми «+ Новая оплата», чтобы добавить первую." %}
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

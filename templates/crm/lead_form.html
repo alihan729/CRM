@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Новый лид" %} — {% trans "Куршаб" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{% url 'crm:leads_list' %}" class="text-accent hover:underline text-sm">
+            ← {% trans "К списку лидов" %}
+        </a>
+    </div>
+
+    <h1 class="text-3xl font-bold text-primary mb-6">{% trans "Новый лид" %}</h1>
+
+    <div class="bg-white rounded-2xl border border-gray-200 p-8">
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Имя и фамилия" %} *</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.name.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Телефон" %} *</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.phone.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Возраст ребёнка" %}</label>
+                {{ form.child_age }}
+                {% if form.child_age.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.child_age.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">{% trans "Источник" %}</label>
+                    {{ form.source }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">{% trans "Статус" %}</label>
+                    {{ form.status }}
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Ответственный" %}</label>
+                {{ form.assigned_to }}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Заметки" %}</label>
+                {{ form.notes }}
+            </div>
+
+            <div class="flex gap-3 pt-4">
+                <button type="submit"
+                        class="px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-blue-700 transition">
+                    {% trans "Сохранить" %}
+                </button>
+                <a href="{% url 'crm:leads_list' %}"
+                   class="px-6 py-3 border border-gray-300 rounded-lg font-semibold hover:bg-gray-50 transition">
+                    {% trans "Отмена" %}
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

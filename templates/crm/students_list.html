@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Студенты" %} — {% trans "Куршаб" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-3xl font-bold text-primary">{% trans "Студенты" %}</h1>
+        <a href="{% url 'crm:student_create' %}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">+ {% trans "Новый студент" %}</a>
+    </div>
+
+    <!-- Статистика по статусам -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+        <a href="?" class="bg-white rounded-xl border {% if not current_status %}border-accent{% else %}border-gray-200{% endif %} p-4 hover:border-accent transition">
+            <div class="text-xs text-gray-500">{% trans "Всего" %}</div>
+            <div class="text-2xl font-bold text-primary mt-1">{{ total_count }}</div>
+        </a>
+        {% for status_value, data in status_stats.items %}
+        <a href="?status={{ status_value }}" class="bg-white rounded-xl border {% if current_status == status_value %}border-accent{% else %}border-gray-200{% endif %} p-4 hover:border-accent transition">
+            <div class="text-xs text-gray-500">{{ data.label }}</div>
+            <div class="text-2xl font-bold text-primary mt-1">{{ data.count }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Фильтры -->
+    <form method="get" class="mb-4 bg-white rounded-xl border border-gray-200 p-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <input type="text" name="q" value="{{ search_query }}"
+                   placeholder="{% trans 'Поиск по имени или телефону' %}"
+                   class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
+
+            <select name="direction" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
+                <option value="">{% trans "Все направления" %}</option>
+                {% for d in directions %}
+                <option value="{{ d.id }}" {% if current_direction == d.id|stringformat:"s" %}selected{% endif %}>
+                    {{ d.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="group" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
+                <option value="">{% trans "Все группы" %}</option>
+                {% for g in groups %}
+                <option value="{{ g.id }}" {% if current_group == g.id|stringformat:"s" %}selected{% endif %}>
+                    {{ g.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            {% if current_status %}
+            <input type="hidden" name="status" value="{{ current_status }}">
+            {% endif %}
+
+            <button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-gray-800 transition">
+                {% trans "Применить" %}
+            </button>
+        </div>
+    </form>
+
+    <!-- Таблица студентов -->
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        {% if students %}
+        <table class="w-full">
+            <thead class="bg-gray-50 border-b border-gray-200">
+                <tr>
+                    <th class="text-left px-4 py-3 text-sm font-semibold">{% trans "ФИО" %}</th>
+                    <th class="text-left px-4 py-3 text-sm font-semibold">{% trans "Телефон" %}</th>
+                    <th class="text-left px-4 py-3 text-sm font-semibold">{% trans "Направление" %}</th>
+                    <th class="text-left px-4 py-3 text-sm font-semibold">{% trans "Группа" %}</th>
+                    <th class="text-left px-4 py-3 text-sm font-semibold">{% trans "Статус" %}</th>
+                    <th class="text-left px-4 py-3 text-sm font-semibold">{% trans "Зачислен" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                    <td class="px-4 py-3 font-medium">
+                        <a href="{% url 'crm:student_detail' s.pk %}" class="text-blue-600 hover:underline font-medium">
+                            {{ s.user.first_name }} {{ s.user.last_name }}
+                        </a>
+                    </td>
+                    <td class="px-4 py-3 text-gray-600">{{ s.user.phone }}</td>
+                    <td class="px-4 py-3 text-gray-600">{{ s.direction.name|default:"—" }}</td>
+                    <td class="px-4 py-3 text-gray-600">{{ s.group.name|default:"—" }}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 text-xs rounded-full bg-blue-50 text-accent font-medium">
+                            {{ s.get_status_display }}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm text-gray-500">
+                        {{ s.enrollment_date|date:"d.m.Y"|default:"—" }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="p-12 text-center text-gray-500">
+            <p class="text-lg mb-2">{% trans "Студентов пока нет" %}</p>
+            <p class="text-sm">{% trans "Нажмите «Новый студент», чтобы добавить первого" %}</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Новая группа{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-6">
+
+    <!-- Хлебные крошки -->
+    <div class="mb-4 text-sm text-gray-600">
+        <a href="{% url 'lms:groups_list' %}" class="text-blue-600 hover:underline">← Все группы</a>
+    </div>
+
+    <h1 class="text-2xl font-bold mb-6" style="color: #1A2744;">Новая группа</h1>
+
+    <!-- Сообщения -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-4 p-3 rounded-lg
+                {% if message.tags == 'success' %}bg-green-100 text-green-800
+                {% elif message.tags == 'error' %}bg-red-100 text-red-800
+                {% else %}bg-blue-100 text-blue-800{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Форма -->
+    <form method="post" class="bg-white rounded-lg shadow p-6 space-y-4">
+        {% csrf_token %}
+
+        <!-- Название -->
+        <div>
+            <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.name.label }}
+            </label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.name.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Направление + преподаватель -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="{{ form.direction.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ form.direction.label }}
+                </label>
+                {{ form.direction }}
+                {% if form.direction.errors %}
+                    <p class="text-red-600 text-sm mt-1">{{ form.direction.errors.0 }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <label for="{{ form.teacher.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ form.teacher.label }}
+                </label>
+                {{ form.teacher }}
+                {% if form.teacher.errors %}
+                    <p class="text-red-600 text-sm mt-1">{{ form.teacher.errors.0 }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Макс. студентов + статус -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="{{ form.max_students.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ form.max_students.label }}
+                </label>
+                {{ form.max_students }}
+                {% if form.max_students.errors %}
+                    <p class="text-red-600 text-sm mt-1">{{ form.max_students.errors.0 }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <label for="{{ form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ form.status.label }}
+                </label>
+                {{ form.status }}
+                {% if form.status.errors %}
+                    <p class="text-red-600 text-sm mt-1">{{ form.status.errors.0 }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Подсказка про расписание -->
+        <div class="text-xs text-gray-500 bg-gray-50 p-3 rounded">
+            ℹ️ Расписание группы и текущий урок настраиваются после создания (на карточке группы или через админку).
+        </div>
+
+        <!-- Кнопки -->
+        <div class="flex gap-3 pt-4 border-t">
+            <button type="submit"
+                    class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                Сохранить
+            </button>
+            <a href="{% url 'lms:groups_list' %}"
+               class="bg-gray-200 text-gray-800 px-5 py-2 rounded-lg hover:bg-gray-300 transition">
+                Отмена
+            </a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

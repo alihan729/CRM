@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Новый тариф{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-6">
+
+    <!-- Хлебные крошки -->
+    <div class="mb-4 text-sm text-gray-600">
+        <a href="{% url 'crm:tariffs_list' %}" class="text-blue-600 hover:underline">← Все тарифы</a>
+    </div>
+
+    <h1 class="text-2xl font-bold mb-6" style="color: #1A2744;">Новый тариф</h1>
+
+    <!-- Сообщения -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-4 p-3 rounded-lg
+                {% if message.tags == 'success' %}bg-green-100 text-green-800
+                {% elif message.tags == 'error' %}bg-red-100 text-red-800
+                {% else %}bg-blue-100 text-blue-800{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Форма -->
+    <form method="post" class="bg-white rounded-lg shadow p-6 space-y-4">
+        {% csrf_token %}
+
+        <!-- Название -->
+        <div>
+            <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.name.label }}
+            </label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.name.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Тип -->
+        <div>
+            <label for="{{ form.kind.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.kind.label }}
+            </label>
+            {{ form.kind }}
+            {% if form.kind.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.kind.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Направление -->
+        <div>
+            <label for="{{ form.direction.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.direction.label }}
+            </label>
+            {{ form.direction }}
+            {% if form.direction.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.direction.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Цена и месяцы -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="{{ form.price.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ form.price.label }}
+                </label>
+                {{ form.price }}
+                {% if form.price.errors %}
+                    <p class="text-red-600 text-sm mt-1">{{ form.price.errors.0 }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <label for="{{ form.months_covered.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ form.months_covered.label }}
+                </label>
+                {{ form.months_covered }}
+                {% if form.months_covered.errors %}
+                    <p class="text-red-600 text-sm mt-1">{{ form.months_covered.errors.0 }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Активен -->
+        <div class="flex items-center">
+            {{ form.is_active }}
+            <label for="{{ form.is_active.id_for_label }}" class="ml-2 text-sm text-gray-700">
+                {{ form.is_active.label }}
+            </label>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="flex gap-3 pt-4 border-t">
+            <button type="submit"
+                    class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                Сохранить
+            </button>
+            <a href="{% url 'crm:tariffs_list' %}"
+               class="bg-gray-200 text-gray-800 px-5 py-2 rounded-lg hover:bg-gray-300 transition">
+                Отмена
+            </a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

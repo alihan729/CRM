@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Дашборд" %}{% endblock %}
+
+{% block extra_head %}
+<!-- Chart.js для графиков -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-6">
+
+  <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold" style="color: #1A2744;">{% trans "Дашборд" %}</h1>
+        <a href="{% url 'analytics:dashboard_export_excel' %}"
+           class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow transition">
+            📊 {% trans "Экспорт в Excel" %}
+        </a>
+    </div>
+
+    <!-- Карточки -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white rounded-lg shadow p-5">
+            <p class="text-sm text-gray-600 mb-1">{% trans "Активных студентов" %}</p>
+            <p class="text-3xl font-bold" style="color: #1A2744;">{{ active_students_count }}</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-5">
+            <p class="text-sm text-gray-600 mb-1">{% trans "Активных групп" %}</p>
+            <p class="text-3xl font-bold" style="color: #1A2744;">{{ active_groups_count }}</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-5">
+            <p class="text-sm text-gray-600 mb-1">{% trans "Лидов в работе" %}</p>
+            <p class="text-3xl font-bold" style="color: #2563EB;">{{ leads_in_work }}</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-5">
+            <p class="text-sm text-gray-600 mb-1">{% trans "Выручка за месяц" %}</p>
+            <p class="text-3xl font-bold" style="color: #059669;">{{ revenue_this_month }} {% trans "сом" %}</p>
+        </div>
+    </div>
+
+    <!-- Два графика -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+        <div class="bg-white rounded-lg shadow p-5">
+            <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">{% trans "Воронка лидов" %}</h2>
+            <div style="position: relative; height: 280px;">
+                <canvas id="funnelChart"></canvas>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-5">
+            <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">{% trans "Студенты по направлениям" %}</h2>
+            {% if students_by_direction %}
+                <div style="position: relative; height: 280px;">
+                    <canvas id="directionsChart"></canvas>
+                </div>
+            {% else %}
+                <p class="text-gray-500 text-sm">{% trans "Нет данных." %}</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Посещаемость и прогресс групп -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+
+        <div class="bg-white rounded-lg shadow p-5">
+            <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">{% trans "Посещаемость (30 дней)" %}</h2>
+            {% if attendance_total > 0 %}
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">{% trans "Присутствовал" %}</span>
+                            <span class="font-medium" style="color: #059669;">{{ attendance_present_pct }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full" style="width: {{ attendance_present_pct }}%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">{% trans "Опоздал" %}</span>
+                            <span class="font-medium text-yellow-700">{{ attendance_late_pct }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-yellow-500 h-2 rounded-full" style="width: {{ attendance_late_pct }}%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">{% trans "Отсутствовал" %}</span>
+                            <span class="font-medium text-red-700">{{ attendance_absent_pct }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-red-500 h-2 rounded-full" style="width: {{ attendance_absent_pct }}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 pt-2 border-t">
+                        {% blocktrans with total=attendance_total %}Всего отметок: {{ total }}{% endblocktrans %}
+                    </p>
+                </div>
+            {% else %}
+                <p class="text-gray-500 text-sm">{% trans "За последние 30 дней посещаемость не отмечалась." %}</p>
+            {% endif %}
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-5 lg:col-span-2">
+            <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">{% trans "Прогресс групп" %}</h2>
+            {% if groups_progress %}
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="text-left text-gray-600 border-b">
+                            <th class="pb-2">{% trans "Группа" %}</th>
+                            <th class="pb-2">{% trans "Направление" %}</th>
+                            <th class="pb-2">{% trans "Текущий урок" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for g in groups_progress %}
+                            <tr class="border-b last:border-b-0">
+                                <td class="py-2 font-medium">
+                                    <a href="{% url 'lms:group_detail' g.pk %}" class="text-blue-600 hover:underline">
+                                        {{ g.name }}
+                                    </a>
+                                </td>
+                                <td class="py-2 text-gray-700">{{ g.direction.name }}</td>
+                                <td class="py-2 text-gray-700">
+                                    {% if g.current_lesson %}
+                                        №{{ g.current_lesson.number }} — {{ g.current_lesson.title_ru }}
+                                    {% else %}
+                                        <span class="text-gray-500">{% trans "не начат" %}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-gray-500 text-sm">{% trans "Активных групп нет." %}</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Скрипт инициализации графиков -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const funnelCtx = document.getElementById('funnelChart');
+    if (funnelCtx) {
+        const funnelLabels = [
+            {% for item in funnel_data %}'{{ item.label }}'{% if not forloop.last %}, {% endif %}{% endfor %}
+        ];
+        const funnelCounts = [
+            {% for item in funnel_data %}{{ item.count }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        ];
+
+        new Chart(funnelCtx, {
+            type: 'bar',
+            data: {
+                labels: funnelLabels,
+                datasets: [{
+                    label: '{% trans "Лиды" %}',
+                    data: funnelCounts,
+                    backgroundColor: ['#94A3B8', '#60A5FA', '#FBBF24', '#34D399', '#059669', '#F87171'],
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+        });
+    }
+
+    const dirCtx = document.getElementById('directionsChart');
+    if (dirCtx) {
+        const dirLabels = [
+            {% for d in students_by_direction %}'{{ d.name }}'{% if not forloop.last %}, {% endif %}{% endfor %}
+        ];
+        const dirCounts = [
+            {% for d in students_by_direction %}{{ d.students_count }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        ];
+
+        new Chart(dirCtx, {
+            type: 'doughnut',
+            data: {
+                labels: dirLabels,
+                datasets: [{
+                    data: dirCounts,
+                    backgroundColor: ['#2563EB', '#059669', '#F59E0B', '#8B5CF6', '#EC4899'],
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    }
+
+});
+</script>
+{% endblock %}

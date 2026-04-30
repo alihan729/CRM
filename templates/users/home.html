@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Главная" %} — {% trans "Куршаб" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-6">
+        <h1 class="text-3xl font-bold text-primary mb-2">
+            {% blocktrans with name=user.first_name %}Добро пожаловать, {{ name }}!{% endblocktrans %}
+        </h1>
+        <p class="text-gray-600">
+            {% trans "Ваша роль:" %} <span class="font-semibold text-accent">{{ user.get_role_display }}</span>
+        </p>
+    </div>
+
+    {% if user.role == "admin" %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <a href="{% url 'crm:leads_list' %}" class="bg-white rounded-xl border border-gray-200 p-6 hover:border-accent hover:shadow-sm transition">
+            <div class="text-sm text-gray-500">{% trans "CRM" %}</div>
+            <div class="text-lg font-semibold mt-1">{% trans "Лиды и воронка" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Новые клиенты, история" %}</div>
+        </a>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-sm text-gray-500">{% trans "CRM" %}</div>
+            <div class="text-lg font-semibold mt-1">{% trans "Студенты" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-sm text-gray-500">{% trans "LMS" %}</div>
+            <div class="text-lg font-semibold mt-1">{% trans "Группы" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-sm text-gray-500">{% trans "Финансы" %}</div>
+            <div class="text-lg font-semibold mt-1">{% trans "Оплаты и расходы" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-sm text-gray-500">{% trans "Аналитика" %}</div>
+            <div class="text-lg font-semibold mt-1">{% trans "Дашборд и отчёты" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+
+        <a href="/admin/" class="bg-white rounded-xl border border-gray-200 p-6 hover:border-accent hover:shadow-sm transition">
+            <div class="text-sm text-gray-500">{% trans "Настройки" %}</div>
+            <div class="text-lg font-semibold mt-1">{% trans "Панель администратора" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Пользователи, направления, уроки" %}</div>
+        </a>
+
+    </div>
+
+    {% elif user.role == "teacher" %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-lg font-semibold">{% trans "Мои группы" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-lg font-semibold">{% trans "Проверка домашних заданий" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+    </div>
+
+    {% elif user.role == "student" %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-lg font-semibold">{% trans "Мой курс" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-lg font-semibold">{% trans "Мои домашние задания" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+    </div>
+
+    {% elif user.role == "parent" %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-lg font-semibold">{% trans "Прогресс ребёнка" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6 opacity-60">
+            <div class="text-lg font-semibold">{% trans "Оплаты" %}</div>
+            <div class="text-xs text-gray-400 mt-2">{% trans "Скоро" %}</div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

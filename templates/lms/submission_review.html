@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}Проверка ДЗ — {{ submission.student.first_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-6">
+
+    <!-- Хлебные крошки -->
+    <div class="mb-4 text-sm text-gray-600">
+        <a href="{% url 'lms:submissions_list' %}" class="text-blue-600 hover:underline">
+            ← Все работы
+        </a>
+    </div>
+
+    <!-- Шапка -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <p class="text-sm text-gray-500 mb-1">
+            {{ submission.homework.lesson.direction.name }} ·
+            Урок №{{ submission.homework.lesson.number }} — {{ submission.homework.lesson.title_ru }}
+        </p>
+        <h1 class="text-2xl font-bold" style="color: #1A2744;">
+            Работа: {{ submission.student.first_name }} {{ submission.student.last_name }}
+        </h1>
+        <p class="text-sm text-gray-600 mt-2">
+            📞 {{ submission.student.phone }}
+        </p>
+    </div>
+
+    <!-- Сообщения -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-4 p-3 rounded-lg
+                {% if message.tags == 'success' %}bg-green-100 text-green-800
+                {% elif message.tags == 'error' %}bg-red-100 text-red-800
+                {% else %}bg-blue-100 text-blue-800{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Описание задания -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-3" style="color: #1A2744;">📚 Задание</h2>
+        {% if submission.homework.description_ru %}
+            <div class="text-gray-800 whitespace-pre-wrap">{{ submission.homework.description_ru }}</div>
+        {% else %}
+            <p class="text-gray-500 text-sm italic">Описание задания не заполнено.</p>
+        {% endif %}
+    </div>
+
+    <!-- Ответ студента -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">✏️ Ответ студента</h2>
+
+        {% if submission.content %}
+            <div class="mb-4">
+                <p class="text-sm font-medium text-gray-700 mb-2">Текст ответа:</p>
+                <div class="bg-gray-50 p-3 rounded text-gray-800 whitespace-pre-wrap text-sm">{{ submission.content }}</div>
+            </div>
+        {% endif %}
+
+        {% if submission.file %}
+            <div class="mb-4">
+                <p class="text-sm font-medium text-gray-700 mb-2">Файл:</p>
+                <a href="{{ submission.file.url }}" target="_blank"
+                   class="inline-flex items-center gap-2 text-blue-600 hover:underline">
+                    📎 {{ submission.file.name|cut:"homework/" }}
+                </a>
+            </div>
+        {% endif %}
+
+        {% if submission.link %}
+            <div class="mb-4">
+                <p class="text-sm font-medium text-gray-700 mb-2">Ссылка:</p>
+                <a href="{{ submission.link }}" target="_blank"
+                   class="text-blue-600 hover:underline break-all">
+                    🔗 {{ submission.link }}
+                </a>
+            </div>
+        {% endif %}
+
+        {% if not submission.content and not submission.file and not submission.link %}
+            <p class="text-gray-500 text-sm italic">Студент ничего не приложил к работе.</p>
+        {% endif %}
+
+        <div class="text-xs text-gray-500 pt-3 border-t">
+            Сдано: {% if submission.submitted_at %}{{ submission.submitted_at|date:"d.m.Y H:i" }}{% else %}—{% endif %}
+        </div>
+    </div>
+
+    <!-- Форма проверки -->
+    <form method="post" class="bg-white rounded-lg shadow p-6 space-y-4">
+        {% csrf_token %}
+        <h2 class="text-lg font-semibold" style="color: #1A2744;">
+            ✅ Проверка
+            {% if review %}
+                <span class="text-sm font-normal text-gray-500">(уже проверено {{ review.reviewed_at|date:"d.m.Y" }})</span>
+            {% endif %}
+        </h2>
+
+        <!-- Оценка -->
+        <div>
+            <label for="{{ form.grade.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.grade.label }}
+            </label>
+            {{ form.grade }}
+            {% if form.grade.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.grade.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Комментарий -->
+        <div>
+            <label for="{{ form.comment.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                {{ form.comment.label }}
+            </label>
+            {{ form.comment }}
+            {% if form.comment.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.comment.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Кнопки -->
+        <div class="flex gap-3 pt-4 border-t">
+            <button type="submit"
+                    class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                {% if review %}Обновить проверку{% else %}Сохранить проверку{% endif %}
+            </button>
+            <a href="{% url 'lms:submissions_list' %}"
+               class="bg-gray-200 text-gray-800 px-5 py-2 rounded-lg hover:bg-gray-300 transition">
+                Отмена
+            </a>
+        </div>
+
+        <p class="text-xs text-gray-500">
+            После сохранения статус работы изменится: «Сдано/Отлично/Частично» → Принято, «Не сдано» → Доработать.
+        </p>
+    </form>
+
+</div>
+{% endblock %}

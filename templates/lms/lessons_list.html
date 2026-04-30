@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Уроки" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-6">
+
+    <h1 class="text-2xl font-bold mb-6" style="color: #1A2744;">{% trans "Уроки" %}</h1>
+
+    <!-- Фильтр по направлению -->
+    <form method="get" class="bg-white rounded-lg shadow p-4 mb-6">
+        <div class="flex flex-wrap items-end gap-4">
+            <div>
+                <label for="direction" class="block text-sm font-medium text-gray-700 mb-1">{% trans "Направление" %}</label>
+                <select name="direction" id="direction"
+                        class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">{% trans "Все направления" %}</option>
+                    {% for d in directions %}
+                        <option value="{{ d.id }}" {% if selected_direction == d.id|stringformat:"s" %}selected{% endif %}>
+                            {{ d.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit"
+                    class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                {% trans "Применить" %}
+            </button>
+            <a href="{% url 'lms:lessons_list' %}" class="text-blue-600 hover:underline text-sm">
+                {% trans "Сбросить" %}
+            </a>
+        </div>
+    </form>
+
+    <!-- Таблица уроков -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        {% if lessons %}
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-left text-gray-600 border-b">
+                    <tr>
+                        <th class="px-4 py-3 w-16">№</th>
+                        <th class="px-4 py-3">{% trans "Название" %}</th>
+                        <th class="px-4 py-3">{% trans "Направление" %}</th>
+                        <th class="px-4 py-3">{% trans "Тип" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for l in lessons %}
+                        <tr class="border-b last:border-b-0 hover:bg-gray-50">
+                            <td class="px-4 py-3 text-gray-700">{{ l.number }}</td>
+                            <td class="px-4 py-3 font-medium">
+                                <a href="{% url 'lms:lesson_detail' l.pk %}" class="text-blue-600 hover:underline">
+                                    {{ l.title_ru }}
+                                </a>
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">{{ l.direction.name }}</td>
+                            <td class="px-4 py-3">
+                                {% if l.is_project %}
+                                    <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs font-medium">{% trans "Проект" %}</span>
+                                {% else %}
+                                    <span class="text-gray-500 text-xs">{% trans "Обычный" %}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="p-8 text-center text-gray-500">
+                {% blocktrans %}Уроков пока нет. Уроки можно добавить через <a href="/admin/lms/lesson/" class="text-blue-600 hover:underline">админ-панель</a>.{% endblocktrans %}
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Новый студент" %} — {% trans "Куршаб" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{% url 'crm:students_list' %}" class="text-accent hover:underline text-sm">
+            ← {% trans "К списку студентов" %}
+        </a>
+    </div>
+
+    <h1 class="text-3xl font-bold text-primary mb-6">{% trans "Новый студент" %}</h1>
+
+    <div class="bg-white rounded-2xl border border-gray-200 p-8">
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">{% trans "Имя" %} *</label>
+                    {{ form.first_name }}
+                    {% if form.first_name.errors %}
+                    <p class="text-sm text-red-600 mt-1">{{ form.first_name.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">{% trans "Фамилия" %} *</label>
+                    {{ form.last_name }}
+                    {% if form.last_name.errors %}
+                    <p class="text-sm text-red-600 mt-1">{{ form.last_name.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Телефон" %} *</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.phone.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Пароль" %} *</label>
+                {{ form.password }}
+                <p class="text-xs text-gray-500 mt-1">{% trans "Студент будет входить с этим паролем" %}</p>
+                {% if form.password.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.password.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">{% trans "Направление" %}</label>
+                    {{ form.direction }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">{% trans "Группа" %}</label>
+                    {{ form.group }}
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Дата зачисления" %}</label>
+                {{ form.enrollment_date }}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">{% trans "Заметки" %}</label>
+                {{ form.teacher_notes }}
+            </div>
+
+            <div class="flex gap-3 pt-4">
+                <button type="submit"
+                        class="px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-blue-700 transition">
+                    {% trans "Создать студента" %}
+                </button>
+                <a href="{% url 'crm:students_list' %}"
+                   class="px-6 py-3 border border-gray-300 rounded-lg font-semibold hover:bg-gray-50 transition">
+                    {% trans "Отмена" %}
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Назначить урок — {{ group.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto px-4 py-6">
+
+    <!-- Хлебные крошки -->
+    <div class="mb-4 text-sm text-gray-600">
+        <a href="{% url 'lms:group_detail' group.pk %}" class="text-blue-600 hover:underline">
+            ← Карточка группы «{{ group.name }}»
+        </a>
+    </div>
+
+    <h1 class="text-2xl font-bold mb-2" style="color: #1A2744;">
+        Назначить текущий урок
+    </h1>
+    <p class="text-gray-600 mb-6">
+        Группа: <span class="font-medium">{{ group.name }}</span> ({{ group.direction.name }})
+    </p>
+
+    <!-- Сообщения -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-4 p-3 rounded-lg
+                {% if message.tags == 'success' %}bg-green-100 text-green-800
+                {% elif message.tags == 'error' %}bg-red-100 text-red-800
+                {% else %}bg-blue-100 text-blue-800{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Форма -->
+    {% if lessons %}
+        <form method="post" class="bg-white rounded-lg shadow p-6 space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label for="lesson_id" class="block text-sm font-medium text-gray-700 mb-1">
+                    Урок
+                </label>
+                <select name="lesson_id" id="lesson_id" required
+                        class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">— выберите урок —</option>
+                    {% for l in lessons %}
+                        <option value="{{ l.id }}"
+                                {% if group.current_lesson_id == l.id %}selected{% endif %}>
+                            №{{ l.number }} — {{ l.title_ru }}{% if l.is_project %} (проект){% endif %}
+                        </option>
+                    {% endfor %}
+                </select>
+                <p class="text-xs text-gray-500 mt-1">
+                    Показаны только уроки направления «{{ group.direction.name }}».
+                </p>
+            </div>
+
+            <div class="flex gap-3 pt-4 border-t">
+                <button type="submit"
+                        class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                    Назначить
+                </button>
+                <a href="{% url 'lms:group_detail' group.pk %}"
+                   class="bg-gray-200 text-gray-800 px-5 py-2 rounded-lg hover:bg-gray-300 transition">
+                    Отмена
+                </a>
+            </div>
+        </form>
+    {% else %}
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-yellow-800">
+            В направлении «{{ group.direction.name }}» пока нет уроков.
+            Добавьте их через
+            <a href="/admin/lms/lesson/" class="text-blue-700 hover:underline">админ-панель</a>.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

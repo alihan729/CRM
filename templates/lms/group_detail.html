@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ group.name }} — Карточка группы{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-6">
+
+    <!-- Хлебные крошки -->
+    <div class="mb-4 text-sm text-gray-600">
+        <a href="{% url 'lms:groups_list' %}" class="text-blue-600 hover:underline">← Все группы</a>
+    </div>
+
+    <!-- Шапка карточки -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <div class="flex items-start justify-between">
+            <div>
+                <h1 class="text-2xl font-bold" style="color: #1A2744;">{{ group.name }}</h1>
+                <p class="text-gray-600 mt-1">
+                    Направление: <span class="font-medium">{{ group.direction.name|default:"—" }}</span>
+                </p>
+                <p class="text-gray-600">
+                    Преподаватель:
+                    <span class="font-medium">
+                        {% if group.teacher %}
+                            {{ group.teacher.first_name }} {{ group.teacher.last_name }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </span>
+                </p>
+            </div>
+            <div>
+                {% if group.status == 'active' %}
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Активна</span>
+                {% elif group.status == 'completed' %}
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Завершена</span>
+                {% else %}
+                    <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">В архиве</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Информация о группе -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">Информация</h2>
+            <dl class="space-y-2 text-sm">
+                <div class="flex">
+                    <dt class="w-44 text-gray-600">Студентов в группе:</dt>
+                    <dd class="text-gray-900">
+                        {{ students_links.count }} из {{ group.max_students }}
+                    </dd>
+                </div>
+                <div class="flex">
+    <dt class="w-44 text-gray-600">Текущий урок:</dt>
+    <dd class="text-gray-900">
+        {% if group.current_lesson %}
+            №{{ group.current_lesson.number }} — {{ group.current_lesson.title_ru }}
+        {% else %}
+            <span class="text-gray-500">Не назначен</span>
+        {% endif %}
+    </dd>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+    {% if group.current_lesson %}
+        <a href="{% url 'lms:group_conduct_lesson' group.pk %}"
+           class="text-xs bg-green-600 text-white px-3 py-1.5 rounded hover:bg-green-700 transition font-medium">
+            ▶ Провести урок
+        </a>
+    {% endif %}
+    <a href="{% url 'lms:group_set_lesson' group.pk %}"
+       class="text-xs bg-blue-600 text-white px-3 py-1.5 rounded hover:bg-blue-700 transition">
+        {% if group.current_lesson %}Сменить урок{% else %}Назначить урок{% endif %}
+    </a>
+    {% if group.current_lesson %}
+        <a href="{% url 'lms:group_next_lesson' group.pk %}"
+           class="text-xs bg-gray-500 text-white px-3 py-1.5 rounded hover:bg-gray-600 transition">
+            Пропустить →
+        </a>
+    {% endif %}
+</div>
+                {% if group.started_at %}
+                    <div class="flex">
+                        <dt class="w-44 text-gray-600">Дата старта:</dt>
+                        <dd class="text-gray-900">{{ group.started_at|date:"d.m.Y" }}</dd>
+                    </div>
+                {% endif %}
+                <div class="flex">
+                    <dt class="w-44 text-gray-600">Создана:</dt>
+                    <dd class="text-gray-900">{{ group.created_at|date:"d.m.Y" }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        <!-- Расписание -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-lg font-semibold mb-4" style="color: #1A2744;">Расписание</h2>
+            {% if group.schedule_json %}
+                <ul class="space-y-1 text-sm">
+                    {% for day, time in group.schedule_json.items %}
+                        <li class="text-gray-900">
+                            <span class="font-medium">{{ day }}</span>: {{ time }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-gray-500 text-sm">Расписание ещё не задано (можно настроить через админку).</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Студенты группы -->
+    <div class="bg-white rounded-lg shadow p-6 mt-6">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-semibold" style="color: #1A2744;">Студенты группы</h2>
+            <a href="{% url 'lms:group_add_student' group.pk %}"
+   class="text-sm bg-blue-600 text-white px-3 py-1.5 rounded hover:bg-blue-700 transition">
+    + Добавить студента
+</a>
+        </div>
+
+        {% if students_links %}
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-left text-gray-600 border-b">
+                        <th class="pb-2">ФИО</th>
+                        <th class="pb-2">Телефон</th>
+                        <th class="pb-2">Зачислен</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for link in students_links %}
+                        <tr class="border-b last:border-b-0">
+                            <td class="py-2 font-medium text-gray-900">
+                                {{ link.student.first_name }} {{ link.student.last_name }}
+                            </td>
+                            <td class="py-2 text-gray-700">{{ link.student.phone }}</td>
+                            <td class="py-2 text-gray-700">{{ link.enrolled_at|date:"d.m.Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-gray-500 text-sm">В группе пока нет студентов. Нажми «+ Добавить студента».</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Мои домашние задания" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-6">
+
+    <h1 class="text-2xl font-bold mb-6" style="color: #1A2744;">{% trans "Мои домашние задания" %}</h1>
+
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        {% if items %}
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-left text-gray-600 border-b">
+                    <tr>
+                        <th class="px-4 py-3">{% trans "Урок" %}</th>
+                        <th class="px-4 py-3">{% trans "Направление" %}</th>
+                        <th class="px-4 py-3">{% trans "Срок (дней)" %}</th>
+                        <th class="px-4 py-3">{% trans "Статус" %}</th>
+                        <th class="px-4 py-3">{% trans "Оценка" %}</th>
+                        <th class="px-4 py-3">{% trans "Действие" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr class="border-b last:border-b-0 hover:bg-gray-50">
+                            <td class="px-4 py-3 font-medium text-gray-900">
+                                №{{ item.homework.lesson.number }} — {{ item.homework.lesson.title_ru }}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">
+                                {{ item.homework.lesson.direction.name }}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">
+                                {{ item.homework.deadline_days }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {% if item.submission %}
+                                    {% if item.submission.status == 'on_review' %}
+                                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs font-medium">{% trans "На проверке" %}</span>
+                                    {% elif item.submission.status == 'accepted' %}
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium">{% trans "Принято" %}</span>
+                                    {% elif item.submission.status == 'rework' %}
+                                        <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs font-medium">{% trans "Доработать" %}</span>
+                                    {% else %}
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium">{{ item.submission.get_status_display }}</span>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-medium">{% trans "Не сдано" %}</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">
+                                {% if item.submission and item.submission.review %}
+                                    {{ item.submission.review.get_grade_display }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3">
+                                <a href="{% url 'lms:homework_submit' item.homework.pk %}"
+                                   class="text-blue-600 hover:underline text-sm">
+                                    {% if item.submission %}
+                                        {% trans "Открыть" %} →
+                                    {% else %}
+                                        {% trans "Сдать" %} →
+                                    {% endif %}
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="p-8 text-center text-gray-500">
+                {% trans "Домашних заданий пока нет. Возможно, вы ещё не зачислены ни в одну группу." %}
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

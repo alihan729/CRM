@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ lead.name }} — {% trans "Куршаб" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+
+    <!-- Сообщения от Django -->
+    {% if messages %}
+        <div class="mb-4 space-y-2">
+            {% for message in messages %}
+                <div class="p-3 rounded-lg text-sm
+                    {% if message.tags == 'success' %}bg-green-50 text-green-800 border border-green-200
+                    {% elif message.tags == 'error' %}bg-red-50 text-red-800 border border-red-200
+                    {% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{% url 'crm:leads_list' %}" class="text-accent hover:underline text-sm">
+            ← {% trans "К списку лидов" %}
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Левая колонка: данные лида -->
+        <div class="lg:col-span-1 space-y-4">
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <h2 class="text-2xl font-bold text-primary mb-4">{{ lead.name }}</h2>
+
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <div class="text-gray-500">{% trans "Телефон" %}</div>
+                        <div class="font-medium">{{ lead.phone }}</div>
+                    </div>
+
+                    {% if lead.child_age %}
+                    <div>
+                        <div class="text-gray-500">{% trans "Возраст ребёнка" %}</div>
+                        <div class="font-medium">{% blocktrans with age=lead.child_age %}{{ age }} лет{% endblocktrans %}</div>
+                    </div>
+                    {% endif %}
+
+                    <div>
+                        <div class="text-gray-500">{% trans "Источник" %}</div>
+                        <div class="font-medium">{{ lead.get_source_display }}</div>
+                    </div>
+
+                    {% if lead.assigned_to %}
+                    <div>
+                        <div class="text-gray-500">{% trans "Ответственный" %}</div>
+                        <div class="font-medium">{{ lead.assigned_to.first_name }} {{ lead.assigned_to.last_name }}</div>
+                    </div>
+                    {% endif %}
+
+                    <div>
+                        <div class="text-gray-500">{% trans "Создан" %}</div>
+                        <div class="font-medium">{{ lead.created_at|date:"d.m.Y H:i" }}</div>
+                    </div>
+
+                    {% if lead.notes %}
+                    <div class="pt-3 border-t border-gray-100">
+                        <div class="text-gray-500 mb-1">{% trans "Заметки" %}</div>
+                        <div class="text-sm whitespace-pre-line">{{ lead.notes }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Смена статуса -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <div class="text-sm text-gray-500 mb-2">{% trans "Текущий статус" %}</div>
+                <div class="mb-4">
+                    <span class="inline-block px-3 py-1 bg-blue-50 text-accent font-semibold rounded-full text-sm">
+                        {{ lead.get_status_display }}
+                    </span>
+                </div>
+
+                <form method="post" action="{% url 'crm:lead_change_status' lead.id %}">
+                    {% csrf_token %}
+                    <label class="block text-sm font-medium mb-2">{% trans "Изменить статус" %}</label>
+                    <select name="status"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent mb-3">
+                        {% for value, label in statuses %}
+                        <option value="{{ value }}" {% if value == lead.status %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit"
+                            class="w-full py-2 bg-accent text-white font-semibold rounded-lg hover:bg-blue-700 transition">
+                        {% trans "Применить" %}
+                    </button>
+                </form>
+            </div>
+
+            <!-- Конверсия лида в студента -->
+            {% if lead.status == 'paid' %}
+            <div class="bg-white rounded-2xl border-2 border-green-300 p-6">
+                <div class="flex items-start gap-3 mb-3">
+                    <div class="text-3xl">🎓</div>
+                    <div>
+                        <div class="font-semibold text-primary">{% trans "Зачислить как студента" %}</div>
+                        <div class="text-xs text-gray-500 mt-1">
+                            {% trans "Будет создан аккаунт студента, и лид перейдёт в статус «Учится»." %}
+                        </div>
+                    </div>
+                </div>
+                <form method="post" action="{% url 'crm:lead_convert_to_student' lead.id %}"
+                      onsubmit="return confirm('{% trans 'Создать аккаунт студента из этого лида?' %}');">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="w-full py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition">
+                        ✓ {% trans "Зачислить" %}
+                    </button>
+                </form>
+            </div>
+            {% elif lead.status == 'studying' %}
+            <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <div class="flex items-start gap-3">
+                    <div class="text-2xl">✅</div>
+                    <div>
+                        <div class="font-semibold text-primary">{% trans "Уже зачислен" %}</div>
+                        <div class="text-xs text-gray-500 mt-1">
+                            {% trans "Этот лид уже сконвертирован в студента." %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="bg-gray-50 rounded-2xl border border-gray-200 p-4">
+                <div class="text-xs text-gray-500">
+                    💡 {% trans "Кнопка «Зачислить как студента» появится, когда статус лида станет «Оплатил»." %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Правая колонка: история и форма -->
+        <div class="lg:col-span-2 space-y-4">
+
+            <!-- Форма добавления взаимодействия -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <h3 class="font-semibold mb-4">{% trans "Добавить взаимодействие" %}</h3>
+                <form method="post" class="space-y-3">
+                    {% csrf_token %}
+                    <div>
+                        <label class="block text-sm font-medium mb-1">{% trans "Тип" %}</label>
+                        {{ form.type }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">{% trans "Комментарий" %}</label>
+                        {{ form.comment }}
+                    </div>
+                    <button type="submit"
+                            class="px-5 py-2 bg-accent text-white font-semibold rounded-lg hover:bg-blue-700 transition">
+                        {% trans "Добавить" %}
+                    </button>
+                </form>
+            </div>
+
+            <!-- История взаимодействий -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <h3 class="font-semibold mb-4">{% trans "История взаимодействий" %}</h3>
+
+                {% if interactions %}
+                <div class="space-y-4">
+                    {% for item in interactions %}
+                    <div class="border-l-2 border-accent pl-4 py-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs px-2 py-0.5 bg-gray-100 rounded-full font-medium">
+                                {{ item.get_type_display }}
+                            </span>
+                            <span class="text-xs text-gray-500">
+                                {{ item.created_at|date:"d.m.Y H:i" }}
+                            </span>
+                            {% if item.created_by %}
+                            <span class="text-xs text-gray-500">
+                                · {{ item.created_by.first_name }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div class="text-sm whitespace-pre-line">{{ item.comment }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center text-gray-500 py-6 text-sm">
+                    {% trans "Взаимодействий пока нет" %}
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

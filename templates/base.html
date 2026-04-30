@@ -1,0 +1,190 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "Учебный центр Куршаб" %}{% endblock %}</title>
+
+    <!-- Tailwind CSS через CDN (временно, пока не настроим сборку) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+    <!-- Цветовая палитра по ТЗ -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: "#F8F9FA",
+                        primary: "#1A2744",
+                        accent: "#2563EB",
+                        success: "#059669",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Скрываем элементы Alpine до его инициализации -->
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-bg text-primary min-h-screen">
+
+    {% block header %}
+    <header class="bg-white shadow-sm border-b border-gray-200" x-data="{ mobileOpen: false, langOpen: false }">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+            <!-- Лого -->
+            <a href="/" class="text-xl font-bold text-primary whitespace-nowrap">
+                {% trans "Куршаб · Учебный центр" %}
+            </a>
+
+            {% if user.is_authenticated %}
+                <!-- Десктопное меню -->
+                <nav class="hidden md:flex items-center gap-5 text-sm">
+                    {% if user.role == 'admin' %}
+                        <a href="{% url 'analytics:dashboard' %}" class="text-gray-700 hover:text-accent transition">{% trans "Дашборд" %}</a>
+                        <a href="{% url 'crm:leads_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Лиды" %}</a>
+                        <a href="{% url 'crm:students_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Студенты" %}</a>
+                        <a href="{% url 'lms:groups_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Группы" %}</a>
+                        <a href="{% url 'lms:lessons_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Уроки" %}</a>
+                        <a href="{% url 'crm:payments_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Оплаты" %}</a>
+                        <a href="{% url 'crm:expenses_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Расходы" %}</a>
+                        <a href="{% url 'crm:tariffs_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Тарифы" %}</a>
+                        <a href="{% url 'crm:finance_report' %}" class="text-gray-700 hover:text-accent transition">{% trans "Отчёт" %}</a>
+                    {% elif user.role == 'teacher' %}
+                        <a href="{% url 'lms:groups_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Мои группы" %}</a>
+                        <a href="{% url 'lms:lessons_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Уроки" %}</a>
+                        <a href="{% url 'lms:submissions_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Проверка ДЗ" %}</a>
+                    {% elif user.role == 'student' %}
+                        <a href="{% url 'lms:my_homework_list' %}" class="text-gray-700 hover:text-accent transition">{% trans "Мои ДЗ" %}</a>
+                    {% endif %}
+                </nav>
+
+                <!-- Иконки справа: уведомления + переключатель языка + имя + выйти -->
+                <div class="flex items-center gap-4">
+
+                    <!-- Переключатель языка -->
+                    <div class="relative" @click.outside="langOpen = false">
+                        <button @click="langOpen = !langOpen"
+                                type="button"
+                                class="flex items-center gap-1 text-sm text-gray-700 hover:text-accent transition px-2 py-1 rounded hover:bg-gray-100"
+                                title="{% trans 'Сменить язык' %}">
+                            🌐 <span class="uppercase font-medium">{{ LANGUAGE_CODE }}</span>
+                        </button>
+
+                        <div x-show="langOpen" x-cloak
+                             style="width: 180px;"
+                             class="absolute right-0 top-full mt-2 bg-white border border-gray-200 rounded-lg shadow-xl py-2 z-50">
+                            {% get_current_language as CURRENT_LANGUAGE %}
+                            {% for lang_code, lang_name in LANGUAGES %}
+                                <form action="{% url 'set_language' %}" method="post" style="margin: 0;">
+                                    {% csrf_token %}
+                                    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                                    <input name="language" type="hidden" value="{{ lang_code }}">
+                                    <button type="submit"
+                                            class="w-full text-left px-4 py-2 text-sm transition
+                                                {% if lang_code == CURRENT_LANGUAGE %}font-semibold text-accent bg-blue-50{% else %}text-gray-700 hover:bg-gray-100{% endif %}">
+                                        {% if lang_code == CURRENT_LANGUAGE %}✓ {% else %}&nbsp;&nbsp;&nbsp;{% endif %}{{ lang_name }}
+                                    </button>
+                                </form>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <a href="{% url 'notifications:notifications_list' %}"
+                       class="relative text-gray-700 hover:text-accent transition"
+                       title="{% trans 'Уведомления' %}">
+                        🔔
+                        {% if unread_notifications_count > 0 %}
+                            <span class="absolute -top-1 -right-2 bg-red-600 text-white text-xs font-bold rounded-full px-1.5 py-0.5 min-w-[18px] text-center">
+                                {{ unread_notifications_count }}
+                            </span>
+                        {% endif %}
+                    </a>
+                    <span class="hidden md:inline text-sm text-gray-600">
+                        {{ user.first_name }} {{ user.last_name }}
+                    </span>
+                   <form method="post" action="{% url 'users:logout' %}" class="hidden md:inline">
+    {% csrf_token %}
+    <button type="submit" class="text-sm text-accent hover:underline cursor-pointer bg-transparent border-0 p-0">
+        {% trans "Выйти" %}
+    </button>
+</form>
+
+                    <!-- Кнопка гамбургер для мобильного -->
+                    <button @click="mobileOpen = !mobileOpen"
+                            class="md:hidden text-2xl text-gray-700 hover:text-accent">
+                        ☰
+                    </button>
+                </div>
+
+            {% else %}
+                <nav class="flex items-center gap-4">
+                    <a href="{% url 'users:login' %}" class="text-sm text-accent hover:underline">
+                        {% trans "Войти" %}
+                    </a>
+                </nav>
+            {% endif %}
+        </div>
+
+        <!-- Мобильное меню (раскрывается под шапкой) -->
+        {% if user.is_authenticated %}
+        <div x-show="mobileOpen" x-cloak
+             class="md:hidden border-t border-gray-200 bg-white">
+            <nav class="flex flex-col px-4 py-3 gap-2 text-sm">
+                {% if user.role == 'admin' %}
+                    <a href="{% url 'analytics:dashboard' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Дашборд" %}</a>
+                    <a href="{% url 'crm:leads_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Лиды" %}</a>
+                    <a href="{% url 'crm:students_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Студенты" %}</a>
+                    <a href="{% url 'lms:groups_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Группы" %}</a>
+                    <a href="{% url 'lms:lessons_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Уроки" %}</a>
+                    <a href="{% url 'crm:payments_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Оплаты" %}</a>
+                    <a href="{% url 'crm:expenses_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Расходы" %}</a>
+                    <a href="{% url 'crm:tariffs_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Тарифы" %}</a>
+                    <a href="{% url 'crm:finance_report' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Отчёт" %}</a>
+                {% elif user.role == 'teacher' %}
+                    <a href="{% url 'lms:groups_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Мои группы" %}</a>
+                    <a href="{% url 'lms:lessons_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Уроки" %}</a>
+                    <a href="{% url 'lms:submissions_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Проверка ДЗ" %}</a>
+                {% elif user.role == 'student' %}
+                    <a href="{% url 'lms:my_homework_list' %}" class="py-1 text-gray-700 hover:text-accent">{% trans "Мои ДЗ" %}</a>
+                {% endif %}
+                <hr class="my-1 border-gray-200">
+                <span class="text-xs text-gray-500">
+                    {{ user.first_name }} {{ user.last_name }}
+                </span>
+                <form method="post" action="{% url 'users:logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="py-1 text-accent hover:underline cursor-pointer bg-transparent border-0 p-0 text-left w-full">
+        {% trans "Выйти" %}
+    </button>
+</form>
+            </nav>
+        </div>
+        {% endif %}
+    </header>
+    {% endblock %}
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <footer class="mt-12 py-6 border-t border-gray-200 text-center text-sm text-gray-500">
+        © 2026 {% trans "Учебный центр Куршаб" %}
+    </footer>
+    {% endblock %}
+
+</body>
+</html>

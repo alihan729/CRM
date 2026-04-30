@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Расходы" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- Шапка -->
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold" style="color: #1A2744;">{% trans "Расходы" %}</h1>
+        <a href="{% url 'crm:expense_create' %}"
+   class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+    + {% trans "Новый расход" %}
+</a>
+    </div>
+
+    <!-- Таблица расходов -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        {% if expenses %}
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-left text-gray-600 border-b">
+                    <tr>
+                        <th class="px-4 py-3">{% trans "Дата" %}</th>
+                        <th class="px-4 py-3">{% trans "Категория" %}</th>
+                        <th class="px-4 py-3">{% trans "Сумма" %}</th>
+                        <th class="px-4 py-3">{% trans "Описание" %}</th>
+                        <th class="px-4 py-3">{% trans "Кто записал" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in expenses %}
+                        <tr class="border-b last:border-b-0 hover:bg-gray-50">
+                            <td class="px-4 py-3 text-gray-700">
+                                {{ e.date|date:"d.m.Y" }}
+                            </td>
+                            <td class="px-4 py-3 font-medium text-gray-900">
+                                {{ e.get_category_display }}
+                            </td>
+                            <td class="px-4 py-3 font-medium text-gray-900">
+                                {{ e.amount }} {% trans "сом" %}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700 text-xs">
+                                {{ e.description|default:"—"|truncatechars:60 }}
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">
+                                {% if e.recorded_by %}
+                                    {{ e.recorded_by.first_name }} {{ e.recorded_by.last_name }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="p-8 text-center text-gray-500">
+                {% trans "Расходов пока нет. Нажми «+ Новый расход», чтобы добавить первый." %}
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
